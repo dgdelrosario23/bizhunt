@@ -1,0 +1,20 @@
+/* Extends the shared BizHunt motion tokens on the customer app only. */
+#view .bh-progress-track > span,#view .bh-xp-progress > span,#view .bh-mission-progress > span{transform-origin:left center}
+#view .explorer-card-top > span,#view .explorer-card-top > strong{transform-origin:center}
+.bh-xp-counting{position:relative;font-variant-numeric:tabular-nums}
+.bh-xp-count-original{opacity:0}
+.bh-xp-count-visual{position:absolute;inset:0;white-space:nowrap;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.bh-xp-count-original{opacity:1}.bh-xp-count-visual{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  /* Existing cards remain still on refresh; only newly earned stamps animate. */
+  #view .wallet-card .stamps .done,#nav button.active span{animation:none}
+  #view .deal-list-item,#view .wallet-card,#view .wallet-voucher-card{transition:box-shadow var(--bh-motion-standard) ease,border-color var(--bh-motion-standard) ease}
+  #view .deal-list-main:not(:disabled),#view .deals-tabs button,#view .wallet-tabs button{transition:background-color var(--bh-motion-fast) ease,color var(--bh-motion-fast) ease,transform var(--bh-motion-fast) var(--bh-motion-ease)}
+  #view .deal-list-main:active{transform:scale(.99)}
+  @media(hover:hover){
+    #view .deal-list-item:hover,#view .wallet-voucher-card:hover{border-color:#b9c9ed;box-shadow:0 6px 18px #27388012}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #view .deal-list-item,#view .wallet-card,#view .wallet-voucher-card,#nav button{transition:none!important;animation:none!important}
+}
