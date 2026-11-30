@@ -29,6 +29,7 @@
     const assignments=check(await db.from('business_team_members').select('business_id').eq('member_id',user.id));
     const ids=assignments.map(m=>m.business_id);const assigned=ids.length?check(await db.from('businesses').select('id,name').in('id',ids)):[];if(epoch!==version)return;
     $('business').replaceChildren(...owned.map(b=>option(b.id,b.name)));$('assigned').replaceChildren(...assigned.map(b=>option(b.id,b.name)));
+    const requested=new URLSearchParams(location.search).get('business');if(owned.some(b=>b.id===requested))$('business').value=requested;
     if(preferredBusiness&&assigned.some(b=>b.id===preferredBusiness))$('assigned').value=preferredBusiness;
     $('owner').hidden=!owned.length;$('employee').hidden=!assigned.length;await members();await invitations();await campaigns();status('Signed in as '+user.email);
   }

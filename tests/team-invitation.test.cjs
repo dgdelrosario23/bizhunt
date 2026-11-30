@@ -20,7 +20,8 @@ test('owner rescinds and renews through scoped policies, notifications remain se
  assert.match(sql,/'business_team_invite'/);
 });
 test('profile, inbox and employee workspace use individual invite responses',()=>{
- assert.match(app,/teamShortcut\.href="\.\.\/hub\/team\.html"/);
+ assert.match(app,/void showTeamInvitationDialog\(\)/);
+ assert.doesNotMatch(app,/teamShortcut\.href/);
  assert.match(app,/k==="business_team_invite"/);
  assert.match(team,/p_id:row\.id,p_accept:accept/);
  assert.match(team,/\$\('employee'\)\.hidden=!assigned\.length/);
