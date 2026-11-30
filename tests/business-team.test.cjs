@@ -22,5 +22,5 @@ test('cashier uses explicit QR confirmation and does not edit business data',()=
  assert.match(js,/db\.rpc\('process_visit_token'/);
  assert.match(js,/if\(busy\|\|!verified\)return/);
  assert.doesNotMatch(js,/from\('businesses'\)\.(update|delete|insert)/);
- assert.match(read('hub/index.html'),/Team members/);
+ assert.match(read('hub/team-link.js'),/Team members/);
 });
