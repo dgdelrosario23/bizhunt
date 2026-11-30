@@ -1,0 +1,24 @@
+:root{--bh-motion-fast:160ms;--bh-motion-standard:240ms;--bh-motion-chart:480ms;--bh-motion-ease:cubic-bezier(.2,.7,.2,1)}
+/* Opt-in dashboard motion: no animation is applied to the QR scanner. */
+.bh-motion-value{position:relative;font-variant-numeric:tabular-nums}
+.bh-motion-value>.bh-motion-original{opacity:0}
+.bh-motion-value>.bh-motion-count{position:absolute;inset:0;pointer-events:none}
+.bh-motion-bar{transform-origin:bottom;animation:bh-motion-grow var(--bh-motion-chart) var(--bh-motion-ease) both}
+.bh-motion-meter{transform-origin:left;animation:bh-motion-meter var(--bh-motion-chart) var(--bh-motion-ease) both}
+@keyframes bh-motion-grow{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+@keyframes bh-motion-meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .founder-sidebar button,.founder-mobile-nav button,.management-tabs button,.founder-shortcuts a,
+  .bh-overview-heading button,.analytics-panel button,.bh-activity-trends select{
+    transition:background-color var(--bh-motion-fast) ease,color var(--bh-motion-fast) ease,box-shadow var(--bh-motion-fast) ease;
+  }
+  @media(hover:hover){
+    .stat,.f1-metric,.analytics-tile{transition:border-color var(--bh-motion-standard) ease,box-shadow var(--bh-motion-standard) ease}
+    .stat:hover,.f1-metric:hover,.analytics-tile:hover{border-color:#b9c9ed;box-shadow:0 4px 16px #27388012}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bh-motion-bar,.bh-motion-meter{animation:none!important}
+  .bh-motion-value>.bh-motion-original{opacity:1}
+  .bh-motion-value>.bh-motion-count{display:none}
+}
