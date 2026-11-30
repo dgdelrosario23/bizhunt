@@ -22,3 +22,47 @@
   .bh-motion-value>.bh-motion-original{opacity:1}
   .bh-motion-value>.bh-motion-count{display:none}
 }
+
+/* Phase 3 — shared surface polish. No layout, scroll or transaction changes. */
+.bh-loading-state{min-height:76px;position:relative;overflow:hidden}
+.bh-loading-state::after{content:"";display:block;margin-top:12px;height:24px;border-radius:7px;background:linear-gradient(90deg,#e9eef7 25%,#f5f8fd 50%,#e9eef7 75%);background-size:200% 100%;width:min(100%,320px)}
+@media(prefers-reduced-motion:no-preference){
+  .bh-loading-state::after{animation:bh-loading-sheen 1.4s ease-in-out 3}
+  /* Only explicit non-QR dialogs; keep positioning and focus behavior intact. */
+  .community-id-modal-dialog,.rules-overlay:not([hidden]) .rules-dialog,.founder-verify-dialog,.founder-business-dialog{
+    animation:bh-surface-enter var(--bh-motion-standard) var(--bh-motion-ease) both;
+  }
+  .bh-notification-dialog{animation:bh-sheet-enter var(--bh-motion-standard) var(--bh-motion-ease) both}
+  .menu-zoom-dialog[open]{animation:bh-surface-enter var(--bh-motion-fast) ease-out both}
+  .menu-zoom-dialog[open]::backdrop{animation:bh-backdrop-enter var(--bh-motion-fast) ease-out both}
+  /* Hidden/closed content remains governed by the existing markup. */
+  #view .deal-list-details:not([hidden]),#view .wallet-voucher-details:not([hidden]),
+  #view details.sort-dropdown[open] .sort-dropdown-menu,.feed-more-dropdown:not([hidden]),
+  details.bh-editor-panel[open] > .bh-editor-panel-body,
+  details.bh-editor-panel[open] > .brandForm{
+    animation:bh-surface-enter var(--bh-motion-fast) ease-out both;
+  }
+  body.bh-motion-customer:not(:has(#nav button[data-tab="qr"].active)) #notice>.notice,body.bh-motion-founder #notice>.success,
+  body.bh-motion-founder #notice>.error,body.bh-motion-community #notice>.notice,
+  body.bh-motion-merchant:not(:has(#nav button[data-tab="scanner"].active)) #notice>.notice{
+    animation:bh-surface-enter var(--bh-motion-fast) ease-out both;
+  }
+  .bh-motion-community #view button:not(:disabled),.bh-motion-founder .management-tabs button,
+  .bh-motion-founder .founder-sidebar button,.bh-motion-founder .founder-mobile-nav button,
+  .bh-motion-merchant #nav button:not([data-tab="scanner"]){
+    transition:background-color var(--bh-motion-fast) ease,color var(--bh-motion-fast) ease,box-shadow var(--bh-motion-fast) ease;
+  }
+  .bh-motion-community #view button:not(:disabled):active,.bh-motion-founder .management-tabs button:not(:disabled):active{
+    filter:brightness(.96);
+  }
+}
+@keyframes bh-loading-sheen{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes bh-surface-enter{from{opacity:.65}to{opacity:1}}
+@keyframes bh-sheet-enter{from{opacity:.8;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bh-backdrop-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .bh-loading-state::after,.community-id-modal-dialog,.rules-dialog,.founder-verify-dialog,.founder-business-dialog,.bh-notification-dialog,.menu-zoom-dialog,.menu-zoom-dialog::backdrop,
+  #view .deal-list-details,#view .wallet-voucher-details,#view details.sort-dropdown .sort-dropdown-menu,.feed-more-dropdown,details.bh-editor-panel>.bh-editor-panel-body,details.bh-editor-panel>.brandForm,
+  body.bh-motion-customer #notice>.notice,body.bh-motion-founder #notice>.success,body.bh-motion-founder #notice>.error,body.bh-motion-community #notice>.notice,body.bh-motion-merchant #notice>.notice{animation:none!important}
+  .bh-motion-community #view button,.bh-motion-founder .management-tabs button,.bh-motion-founder .founder-sidebar button,.bh-motion-founder .founder-mobile-nav button,.bh-motion-merchant #nav button{transition:none!important}
+}
