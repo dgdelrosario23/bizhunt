@@ -29,6 +29,7 @@ for(const role of ['cashier','manager'])test(role+' sees only authorized control
 
 test('all migration function bodies use paired PostgreSQL dollar-quote delimiters',()=>{
  const starts=sql.match(/ AS \$\$/g)||[],ends=sql.match(/\$\$;/g)||[];
- assert.equal(starts.length,7);assert.equal(ends.length,7);
- assert.doesNotMatch(sql,/(?:AS|END) \$(?!\$)/);
+ assert.equal(starts.length,6);assert.equal(ends.length,6);
+ assert.equal((sql.match(/\$manager_analytics\$/g)||[]).length,2);
+ assert.doesNotMatch(sql,/(?:AS|END) \$(?!\$|manager_analytics\$)/);
 });
