@@ -44,6 +44,7 @@
   function badge(text,active=false){return el('span',text,'pill '+(active?'live':'paused'));}
   function readRow(host,label,value){const r=el('div',null,'read-row');r.append(el('strong',label),el('span',value==null||value===''?'Not set':value));host.append(r);}
   function dateLabel(value){const d=new Date(value);return value&&Number.isFinite(d.getTime())?d.toLocaleDateString('en-PH',{timeZone:'Asia/Manila',month:'short',day:'numeric',year:'numeric'}):'—';}
+  async function managerAnalytics(){const s=card('Manager analytics');s.append(el('p','Loading additional business metrics…','muted'));try{const values=check(await db.rpc('manager_business_analytics',{p_business:business}));if(!s.isConnected||current!=='overview'||!isManager())return;s.replaceChildren(el('h3','Manager analytics'));metrics(s,values,[['customers','Unique loyalty customers','👥'],['repeat_stamp_customers','Customers with multiple stamps','↻'],['promo_vouchers','Promo vouchers saved','🎟️'],['reviews','Reviews','💬'],['average_rating','Average rating','★']]);s.append(el('p','All-time aggregate figures. Multiple stamps do not necessarily mean separate visits.','muted'));}catch{if(s.isConnected)s.replaceChildren(el('h3','Manager analytics'),el('p','Additional analytics unavailable.','muted'));}}
   async function managerAction(action,target,payload,button){
     if(!isManager()||busy)return;busy=true;button.disabled=true;
     try{check(await db.rpc('manager_business_action',{p_business:business,p_action:action,p_target:target,p_data:payload}));await refresh();render();status('Changes saved.');}
@@ -93,7 +94,7 @@
     if(b.photo_count!=null&&b.menu_count!=null){const media=group('Photos & menu');readRow(media,'Photos',b.photo_count);readRow(media,'Menu files',b.menu_count);}const verification=group('Business verification');verification.append(badge(b.verification_status||'Not verified',b.verification_status==='verified'));$('content').append(sections);if(isManager())businessEditor(card('Manage business details'),b);
   }
   function render(){stop();$('content').replaceChildren();nav();if(current!=='scanner')$('content').append(el('p',isManager()?'Manager access · Daily operations':'🔒 View only · Cashier access','cashier-read-only'));
-    if(current==='overview'){const context=el('div',null,'merchant-context'),copy=el('div');copy.append(el('small','CURRENT BUSINESS'),el('strong',data.business.name));context.append(el('span','🏪'),copy);$('content').append(context);overview();}
+    if(current==='overview'){const context=el('div',null,'merchant-context'),copy=el('div');copy.append(el('small','CURRENT BUSINESS'),el('strong',data.business.name));context.append(el('span','🏪'),copy);$('content').append(context);overview();if(isManager())void managerAnalytics();}
     if(current==='campaigns')campaignView();
     if(current==='promos')promoView();
     if(current==='business')businessView();
