@@ -930,4 +930,4 @@ document.querySelectorAll("[data-community-deal-expand]").forEach(el=>el.onclick
  await create();
 }
 async function generate(){let b=$("generate");if(!b||b.disabled)return;stopStampQrWatch();const issuedAt=new Date().toISOString();const original=b.textContent;b.disabled=true;b.textContent="Generating secure QR…";b.setAttribute("aria-busy","true");try{let r=await db.rpc("create_visit_token");if(r.error){notify(r.error.message,true);return}let v=r.data?.[0];if(!v?.token||!v?.expires_at){notify("No valid QR code returned.",true);return}qr=v.token;expires=v.expires_at;clear();render();watchStampQr(issuedAt,v.expires_at)}catch(e){notify("Unable to generate QR: "+e.message,true)}finally{if(b.isConnected){b.disabled=false;b.textContent=original;b.removeAttribute("aria-busy")}}}init().catch(err=>notify(err.message,true));
-</script><script src="../assets/customer-team.js"></script></body></html>
+</script><script src="../assets/customer-team.js?v=20261201-manager"></script></body></html>
