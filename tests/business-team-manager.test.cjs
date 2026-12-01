@@ -26,3 +26,9 @@ for(const role of ['cashier','manager'])test(role+' sees only authorized control
  await new Promise(setImmediate);
  for(const [index,labels] of [[1,['Create loyalty campaign','Edit appearance','Pause campaign']],[3,['Create promotion','Pause promotion']],[4,['Edit business details','Edit business hours']]]){nodes.nav.children[index].onclick();const rendered=flatten(nodes.content).map(n=>n.textContent);for(const label of labels)assert.equal(rendered.includes(label),role==='manager',label);}
 });
+
+test('all migration function bodies use paired PostgreSQL dollar-quote delimiters',()=>{
+ const starts=sql.match(/ AS \$\$/g)||[],ends=sql.match(/\$\$;/g)||[];
+ assert.equal(starts.length,7);assert.equal(ends.length,7);
+ assert.doesNotMatch(sql,/(?:AS|END) \$(?!\$)/);
+});
