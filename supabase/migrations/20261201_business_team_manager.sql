@@ -109,7 +109,7 @@ END $$;
 REVOKE ALL ON FUNCTION public.my_business_team_invites_v2(),public.my_business_team_role(uuid),public.set_business_team_role(uuid,text),public.manager_business_action(uuid,text,uuid,jsonb),public.owner_business_team_activity(uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.my_business_team_invites_v2(),public.my_business_team_role(uuid),public.set_business_team_role(uuid,text),public.manager_business_action(uuid,text,uuid,jsonb),public.owner_business_team_activity(uuid) TO authenticated;
 CREATE FUNCTION public.manager_business_analytics(p_business uuid) RETURNS jsonb
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $$
 BEGIN
  IF public.my_business_team_role(p_business) IS DISTINCT FROM 'manager' THEN RAISE EXCEPTION 'Manager access required'; END IF;
  RETURN jsonb_build_object(
@@ -119,7 +119,7 @@ BEGIN
   'reviews',(SELECT count(*) FROM public.business_reviews r WHERE r.business_id=p_business),
   'average_rating',(SELECT round(avg(r.rating)::numeric,1) FROM public.business_reviews r WHERE r.business_id=p_business)
  );
-END $;
+END $$;
 REVOKE ALL ON FUNCTION public.manager_business_analytics(uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.manager_business_analytics(uuid) TO authenticated;
 COMMIT;
