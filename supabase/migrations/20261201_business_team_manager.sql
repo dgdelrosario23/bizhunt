@@ -108,4 +108,18 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION public.my_business_team_invites_v2(),public.my_business_team_role(uuid),public.set_business_team_role(uuid,text),public.manager_business_action(uuid,text,uuid,jsonb),public.owner_business_team_activity(uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.my_business_team_invites_v2(),public.my_business_team_role(uuid),public.set_business_team_role(uuid,text),public.manager_business_action(uuid,text,uuid,jsonb),public.owner_business_team_activity(uuid) TO authenticated;
+CREATE FUNCTION public.manager_business_analytics(p_business uuid) RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $
+BEGIN
+ IF public.my_business_team_role(p_business) IS DISTINCT FROM 'manager' THEN RAISE EXCEPTION 'Manager access required'; END IF;
+ RETURN jsonb_build_object(
+  'customers',(SELECT count(*) FROM (SELECT s.customer_id FROM public.stamp_events s JOIN public.campaigns c ON c.id=s.campaign_id WHERE c.business_id=p_business UNION SELECT r.customer_id FROM public.reward_redemptions r JOIN public.campaigns c ON c.id=r.campaign_id WHERE c.business_id=p_business) customers WHERE customer_id IS NOT NULL),
+  'repeat_stamp_customers',(SELECT count(*) FROM (SELECT s.customer_id FROM public.stamp_events s JOIN public.campaigns c ON c.id=s.campaign_id WHERE c.business_id=p_business AND s.customer_id IS NOT NULL GROUP BY s.customer_id HAVING count(*)>=2) repeaters),
+  'promo_vouchers',(SELECT count(*) FROM public.promo_vouchers v JOIN public.business_promos p ON p.id=v.promo_id WHERE p.business_id=p_business),
+  'reviews',(SELECT count(*) FROM public.business_reviews r WHERE r.business_id=p_business),
+  'average_rating',(SELECT round(avg(r.rating)::numeric,1) FROM public.business_reviews r WHERE r.business_id=p_business)
+ );
+END $;
+REVOKE ALL ON FUNCTION public.manager_business_analytics(uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.manager_business_analytics(uuid) TO authenticated;
 COMMIT;
