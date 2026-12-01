@@ -18,7 +18,7 @@ Deno.serve(async (req: Request) => {
     if (!reservation.ok) return reply(403,'Invitation unavailable');
     const rows = await reservation.json(), row = rows?.[0];
     if (!row) return reply(429,'Invitation unavailable or delivery limit reached');
-    const message = `You have been invited to join ${String(row.business_name).slice(0,120)} as a Cashier on BizHunt.\n\nSign in using this email address, then accept or decline your invitation here: https://bizhunt.app/hub/team.html\n\nIf you were not expecting this invitation, you can ignore it.`;
+    const message = `You have been invited to join ${String(row.business_name).slice(0,120)} as a team member on BizHunt.\n\nSign in using this email address, then accept or decline your invitation here: https://bizhunt.app/hub/team.html\n\nIf you were not expecting this invitation, you can ignore it.`;
     const response = await fetch('https://api.resend.com/emails', {method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({from,to:[row.recipient],subject:'Your BizHunt business team invitation',text:message})});
     if (!response.ok) return reply(502,'Email provider did not accept the message');
     return reply(200,'Email submitted for delivery');
