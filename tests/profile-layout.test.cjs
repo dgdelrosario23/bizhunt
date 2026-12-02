@@ -19,9 +19,11 @@ test('notification preferences move under Settings and load when the panel opens
 });
 
 test('referral code form is collapsed by default, with copy actions outside the disclosure',()=>{
- assert.match(source,/id="copyReferral">Copy invite link<\/button><details class="referral-more"><summary aria-label="[^"]+" title="[^"]+"><\/summary><form id="applyReferral">/);
- assert.match(source,/Only accounts created within the past 7 days can apply a code, once per account\.<\/p><\/details>/);
+ const referral=fs.readFileSync(path.join(__dirname,'../assets/referrals.js'),'utf8');
+ assert.match(referral,/id="copyReferral">Copy invite link<\/button>/);
+ assert.match(referral,/<details class="referral-more"><summary aria-label="[^"]+" title="[^"]+"><\/summary><form id="applyReferral">/);
+ assert.match(referral,/Only accounts created within the past 7 days can apply a code, once per account\./);
  assert.match(source,/\.referral-more\[open\]>summary::after/);
- assert.match(source,/panel\.querySelector\("#applyReferral"\)\.onsubmit=async/);
+ assert.match(referral,/form\.onsubmit=async/);
  assert.doesNotMatch(source,/Referral attribution does not currently award points/);
 });
