@@ -1,6 +1,7 @@
 .bh-appearance-control{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:650;margin:10px 0}
 .bh-appearance-control select{font:inherit;min-height:38px;padding:7px 10px;border:1px solid #cbd6e9;border-radius:10px;background:#fff;color:#24345e;max-width:100%;cursor:pointer}
 .bh-appearance-control select:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+.bh-store-section.bh-appearance-control{display:flex;align-items:center;justify-content:space-between;margin:0;min-height:64px;font-size:15px}
 [data-bh-appearance-host]{display:inline-block}
 html[data-bh-theme="dark"]{--bh-bg:#0f172a;--bh-border:#334155;--bh-muted:#94a3b8;--bh-bright:#93c5fd;--bh-theme-surface:#1e293b;--bh-theme-text:#f8fafc;--bh-theme-border:#334155;background:#0f172a;color:#f8fafc}
 html[data-bh-theme="dark"] body{background:#0f172a;color:#f8fafc}
