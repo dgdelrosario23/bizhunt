@@ -41,6 +41,9 @@ function harness(overrides={}){
   });
   vm.runInContext(sourceBetween('let discoverSearch=','const customerPerfEnabled'),ctx);
   vm.runInContext(sourceBetween('function syncBusinessUrl(','function render('),ctx);
+  // Navigation uses a background Wallet refresh when a customer snapshot is cached.
+  // Isolate that network boundary here; the test still verifies when it is invoked.
+  ctx.refreshWallet=async()=>{events.push(['wallet-refresh']);};
   return {ctx,window,location,events,interactive,run:code=>vm.runInContext(code,ctx),
     flush:()=>{while(frames.length)frames.shift()();},setExpanded:value=>{expanded=value;}};
 }
@@ -90,6 +93,7 @@ test('Wallet activity history returns to Wallet and preserves the selected view 
   assert.equal(h.ctx.tab,'wallet');assert.equal(section(h),'wallet');
   assert.equal(h.ctx.walletView,'vouchers');assert.equal(h.ctx.walletLoyaltySort,'closest');
   assert.equal(h.window.scrollY,380);assert.equal(count(h,'render'),1);assert.equal(count(h,'load'),0);
+  assert.equal(count(h,'wallet-refresh'),1);
 });
 test('Profile community child returns to Profile rather than a stale Discover detail',async()=>{
   const h=harness({tab:'community',communityListId:'test-list',communityTarget:'test-member',profileReturnFromCommunity:true});
@@ -120,7 +124,7 @@ test('leaving My QR stops the stamp watcher without changing an issued code or r
 test('entering Wallet from a different root still refreshes data',async()=>{
   const h=harness();
   await h.ctx.navigateMainSection('wallet');h.flush();
-  assert.equal(h.ctx.tab,'wallet');assert.equal(count(h,'load'),1);assert.equal(h.ctx.walletView,'vouchers');
+  assert.equal(h.ctx.tab,'wallet');assert.equal(count(h,'load'),0);assert.equal(count(h,'render'),1);assert.equal(count(h,'wallet-refresh'),1);assert.equal(h.ctx.walletView,'vouchers');
 });
 test('an expanded inline deal returns to collapsed root at its recorded pre-expansion scroll',async()=>{
   const h=harness({tab:'deals'});h.window.scrollY=270;h.ctx.rememberMainScroll('deals');
