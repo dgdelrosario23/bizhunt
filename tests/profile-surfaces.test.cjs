@@ -27,7 +27,7 @@ function fixture(){
 test('controller maintains bottom-nav clearance, preserves the open frame on rerender and cleans up on navigation',()=>{
  const f=fixture(),controller=surfaces.createController(f.win);let back=0;
  const args={id:'groups',owner:'u1',root:f.root,nav:f.nav,onBack:()=>back++};assert.equal(controller.show(args),true);
- const first=f.root.children[0],frame=first.children[2];assert.equal(frame.title,'My groups');assert.equal(frame.style.height,'572px');assert.equal(f.classes.has('bh-profile-surface-open'),true);
+ const first=f.root.children[0],frame=first.children[2];assert.equal(frame.title,'Communities');assert.equal(first.children[1].hidden,true);assert.equal(frame.style.height,'572px');assert.equal(f.classes.has('bh-profile-surface-open'),true);
  first.children[0].onclick();assert.equal(back,1);controller.show(args);assert.equal(f.root.children[0],first);assert.equal(f.events.size,1);
  controller.show({...args,id:'townhall'});assert.equal(frame.isConnected,false);assert.equal(f.root.children[0].children[2].title,'Town Hall');assert.equal(f.events.size,1);
  const second=f.root.children[0];controller.show({...args,id:'townhall',owner:'u2'});assert.notEqual(f.root.children[0],second);
