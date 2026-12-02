@@ -18,7 +18,7 @@ test('standalone pages never hide their normal UI, even with an embedded query f
  win.parent={location:new URL('https://other.test/')};assert.equal(surfaces.embedded(win),false);
 });
 function fixture(){
- const make=(tag)=>({tag,style:{},children:[],isConnected:true,attrs:{},setAttribute(k,v){this.attrs[k]=v},append(...kids){this.children.push(...kids)},replaceChildren(...kids){this.children=kids},getBoundingClientRect(){return {top:tag==='iframe'?160:740}},remove(){this.isConnected=false;this.children.forEach(x=>x.remove())}});
+ const make=(tag)=>({tag,style:{},children:[],isConnected:true,attrs:{},listeners:{},addEventListener(k,fn){this.listeners[k]=fn},removeEventListener(k,fn){if(this.listeners[k]===fn)delete this.listeners[k]},setAttribute(k,v){this.attrs[k]=v},append(...kids){this.children.push(...kids)},replaceChildren(...kids){this.children=kids},getBoundingClientRect(){return {top:tag==='iframe'?160:740}},remove(){this.isConnected=false;this.children.forEach(x=>x.remove())}});
  const classes=new Set(),events=new Set(),viewport=new Set(),root=make('root'),nav=make('nav');
  const win={location:new URL(appUrl),document:{createElement:make,body:{classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)}}},innerHeight:800,
   visualViewport:{height:800,addEventListener:(e,fn)=>viewport.add(fn),removeEventListener:(e,fn)=>viewport.delete(fn)},addEventListener:(e,fn)=>events.add(fn),removeEventListener:(e,fn)=>events.delete(fn),scrollTo(){},requestAnimationFrame:fn=>fn()};
@@ -33,6 +33,17 @@ test('controller maintains bottom-nav clearance, preserves the open frame on rer
  const second=f.root.children[0];controller.show({...args,id:'townhall',owner:'u2'});assert.notEqual(f.root.children[0],second);
  controller.leave();assert.equal(f.events.size,0);assert.equal(f.viewport.size,0);assert.equal(f.classes.size,0);
 });
+test('single parent button delegates to community Back on detail, then returns to Profile on the directory',()=>{
+ const f=fixture();let observe,disconnected=0,profileBack=0,groupBack=0,action=null;
+ f.win.MutationObserver=class{constructor(fn){observe=fn}observe(){}disconnect(){disconnected++}};
+ const controller=surfaces.createController(f.win);controller.show({id:'groups',owner:'u1',root:f.root,nav:f.nav,onBack:()=>profileBack++});
+ const [back,,frame]=f.root.children[0].children;frame.contentDocument={querySelector:selector=>{assert.equal(selector,'#view [data-community-back]');return action},getElementById:()=>({})};
+ frame.listeners.load();assert.equal(back.textContent,'← Back to Profile');
+ const makeAction=()=>({hidden:false,click(){groupBack++;action=null;observe()}});
+ action=makeAction();observe();assert.equal(action.hidden,true);assert.equal(back.textContent,'← Back');back.onclick();assert.equal(groupBack,1);assert.equal(profileBack,0);assert.equal(back.textContent,'← Back to Profile');
+ action=makeAction();observe();assert.equal(action.hidden,true);back.onclick();assert.equal(groupBack,2);back.onclick();assert.equal(profileBack,1);
+ controller.leave();assert.equal(disconnected,1);assert.equal(frame.listeners.load,undefined);
+});
 test('customer tiles open local child screens; child chrome is hidden only in embedded mode',()=>{
  const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),app=read('app/index.html');
  assert.match(app,/groupsTile\.onclick=\(\)=>openProfileSurface\("groups"\)/);assert.match(app,/townHallTile\.onclick=\(\)=>openProfileSurface\("townhall"\)/);
@@ -40,4 +51,5 @@ test('customer tiles open local child screens; child chrome is hidden only in em
  assert.match(app,/url\.searchParams\.delete\("profileView"\)/);
  for(const name of ['communities','townhall']){const html=read(name+'/index.html');assert.match(html,/BizHuntProfileSurfaces\?\.embedded\(window\)/);assert.match(html,/html\[data-bh-embedded="profile"\]/);assert.match(html,/Back to (BizHunt|Profile)/)}
  assert.match(read('communities/index.html'),/html\[data-bh-embedded="profile"\] \.footer\{display:none!important\}/);
+ const communities=read('communities/index.html');assert.match(communities,/id="back" data-community-back>← Back/);assert.match(communities,/id="inviteBack" data-community-back>← Back/);assert.match(communities,/\[data-community-back\]\[hidden\]\{display:none!important\}/);assert.match(communities,/\$\("back"\)\.onclick=\(\)=>\{communityRoute\(\);renderHome\(\)\}/);
 });
