@@ -78,3 +78,12 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown>summ
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown-menu{background:#1e293b;border-color:#334155}
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown-menu button{color:#a5b4fc}
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown-menu button[aria-pressed=true],html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown-menu button:hover,html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-dropdown-menu button:focus-visible{background:#273449;color:#c7d2fe}
+
+/* Direct deal chips, matching the Discover category row. */
+#view .deal-filter-toolbar{align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #dfe7f4;border-radius:14px;background:#eaf0fb}
+#view .deal-filter-chips{display:flex;align-items:center;gap:7px;min-width:0}
+#view .deal-filter-chip{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:34px;padding:0 13px;border:1px solid #dfe7f4;border-radius:999px;background:#fff;color:#09163d;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+#view .deal-filter-chip.active{background:#0839c9;color:#fff;border-color:#0839c9}
+#view .deal-filter-chip:focus-visible{outline:3px solid #9fb5ff;outline-offset:2px}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-filter-toolbar{background:#1e293b;border-color:#334155}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .deal-filter-chip:not(.active){background:#1e293b;color:#f8fafc;border-color:#334155}
