@@ -1,0 +1,50 @@
+/* Merchant Hub 2.0 — shared visual layer for owner, manager and cashier. */
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]){
+ --mh-header:#0839c9;--mh-header-glass:rgba(8,47,178,.94);--mh-nav:#f7f9ff;--mh-glass:rgba(247,249,255,.68);--mh-edge:rgba(255,255,255,.9);--mh-ink:#24345e;--mh-active:rgba(8,57,201,.12);--mh-surface:#fff;--mh-line:#dfe7f4;--mh-shadow:0 8px 24px #09163d26,inset 0 1px 0 #fff9;
+}
+html[data-bh-theme="dark"]:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]){
+ --mh-header:#12285b;--mh-header-glass:rgba(12,27,65,.86);--mh-nav:#1e293b;--mh-glass:rgba(19,30,50,.72);--mh-edge:#b8cdef66;--mh-ink:#dbeafe;--mh-active:rgba(147,197,253,.16);--mh-surface:#1e293b;--mh-line:#334155;--mh-shadow:0 8px 24px #0005,inset 0 1px 0 #dbeafe33;
+}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) .hero{
+ background:var(--mh-header)!important;border-radius:0 0 18px 18px!important;border:1px solid #ffffff29!important;border-top:0!important;box-shadow:0 3px 14px #09163d20!important;color:white!important;
+}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) nav#nav{
+ position:fixed!important;z-index:960;left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+ width:calc(100% - 16px)!important;max-width:504px!important;padding:6px 5px!important;border:1px solid var(--mh-edge)!important;border-radius:24px!important;background:var(--mh-nav)!important;box-shadow:var(--mh-shadow)!important;
+}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button{background:transparent!important;color:var(--mh-ink)!important;min-width:0;display:grid;justify-items:center;grid-template-rows:44px 16px!important;gap:3px;padding:5px 2px!important;border-radius:17px!important;font-size:11px!important;line-height:1.2}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[aria-current="page"]{background:var(--mh-active)!important;font-weight:750}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button>span:first-child{display:grid;place-items:center;width:44px;height:44px;background:transparent;color:inherit}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[data-tab="scanner"]>span:first-child{background:#0839c9!important;color:white!important;border-radius:50%!important}
+html[data-bh-surface="merchant"] .app,html[data-bh-surface="cashier"] main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+@supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){
+ html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) .hero{background:var(--mh-header-glass)!important;backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+ html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) nav#nav{background:var(--mh-glass)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+}
+@media(prefers-reduced-transparency:reduce){
+ html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) .hero{background:var(--mh-header)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+ html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) nav#nav{background:var(--mh-nav)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+.mh-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;overflow:hidden;background:#e5ecff;color:#0839c9;font-size:14px;font-weight:800}
+.mh-avatar img{width:100%;height:100%;object-fit:cover}
+.bh-merchant-identity,.bh-profile-context-head{gap:10px!important}
+.bh-staff-identity{margin:12px 16px 0!important;border:1px solid var(--mh-line)!important;border-radius:16px!important}
+.bh-merchant-identity,.bh-profile-context{border-radius:16px!important}
+.mh-cover{display:block;width:100%;aspect-ratio:2.65;object-fit:cover;border-radius:13px;margin:0 0 12px}
+.mh-range{display:flex;gap:5px;padding:4px;border:1px solid var(--mh-line);background:var(--mh-surface);border-radius:13px;margin:10px 0}
+.mh-range button{flex:1;min-width:0;border:0;border-radius:10px;background:transparent;color:var(--mh-ink);font-size:12px;font-weight:700;padding:10px 3px}
+.mh-range button[aria-pressed="true"]{background:#0839c9;color:#fff}
+.mh-activity-note{font-size:11px;color:inherit;opacity:.75}
+.bh-overview-kpis .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.bh-overview-kpis .analytics-tile{min-height:94px!important}
+.bh-today-panel,.bh-activity-center,.bh-campaign-v2,.bh-promo-list-card,.bh-store-summary,.cashier-overview-card{border-radius:18px!important}
+.bh-campaign-v2 .mh-cover,.bh-promo-list-card .mh-cover{aspect-ratio:3.4}
+.bh-scanner-camera-panel,.scan-hero{border-radius:18px!important}
+.mh-camera-frame{position:relative;overflow:hidden;border-radius:16px;background:#101c34;min-height:120px;margin:12px 0;display:grid;place-items:center}
+.mh-camera-frame video{width:100%;display:block;border-radius:0!important;min-height:120px;object-fit:contain}
+.mh-camera-frame:has(video:not([hidden])):after{content:"";position:absolute;inset:15% 24%;border:3px solid #f7c344;border-radius:15px;pointer-events:none}
+.mh-camera-frame:has(video[hidden]){display:none}
+#camera:has(video),#promoCamera:has(video){position:relative;overflow:hidden;border-radius:14px}
+#camera:has(video):after,#promoCamera:has(video):after{content:"";position:absolute;inset:15% 24% 25%;border:3px solid #f7c344;border-radius:15px;pointer-events:none}
+details.bh-store-section summary{cursor:pointer;font-weight:750;padding:8px 0;list-style-position:inside}
+@media(max-width:360px){html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button{font-size:10px!important}.mh-avatar{width:35px;height:35px}}
