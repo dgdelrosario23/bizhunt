@@ -82,3 +82,12 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-r
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label{color:#a5b4fc!important}
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:focus-within,
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:hover{background:#273449}
+
+/* Discover cards: compact times stay on a single line. */
+#view .discover-result-card .compact-shop-hours{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;overflow-wrap:normal!important}
+#view .discover-result-card .compact-hours-until{display:none}
+@media(max-width:380px){
+ #view .discover-result-card .compact-shop-hours{font-size:11px}
+ #view .discover-result-card .compact-shop-hours:has(.compact-hours-until) .compact-hours-range{display:none}
+ #view .discover-result-card .compact-shop-hours:has(.compact-hours-until) .compact-hours-until{display:inline}
+}
