@@ -68,3 +68,7 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .profile-v2 .profil
 #view .profile-explorer-head.explorer-card-top{flex-wrap:nowrap;gap:8px}
 #view .profile-explorer-xp{font-size:11px;color:#eef4ff!important;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:380px){#view .profile-explorer-star{width:34px;height:34px;font-size:24px}#view .profile-explorer-copy strong{font-size:14px}#view .profile-explorer-copy small,#view .profile-explorer-xp{font-size:10px}}
+
+/* Keep Settings beside the identity after removing the page title. */
+#view .profile-v2 .profile-menu-header>.profile-v2-settings{flex:0 0 44px;align-self:flex-start;margin-top:2px}
+@media(max-width:360px){#view .profile-v2 .profile-menu-header{gap:9px}#view .profile-v2 .profile-menu-header>.profile-v2-settings{flex-basis:40px;width:40px;height:40px}}
