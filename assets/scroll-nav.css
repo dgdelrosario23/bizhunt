@@ -1,0 +1,12 @@
+/* Scroll-aware navigation is opt-in via the customer controller. Header is untouched. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-bh-surface="customer"] #nav,html[data-bh-surface="customer"] #discoverViewDock{
+  transition:transform 200ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease!important;
+ }
+ html[data-bh-surface="customer"] body.bh-scroll-nav-hidden #nav,
+ html[data-bh-surface="customer"] body.bh-scroll-nav-hidden #discoverViewDock{
+  transform:translate(-50%,var(--bh-scroll-nav-travel,180px))!important;opacity:0!important;pointer-events:none!important;
+ }
+ html[data-bh-surface="customer"] #discoverBackToTop{transition:opacity 200ms ease,transform 200ms ease,visibility 200ms ease}
+ html[data-bh-surface="customer"] body.bh-scroll-nav-hidden #discoverBackToTop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}

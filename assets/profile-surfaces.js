@@ -6,7 +6,7 @@
  function sync(url,id){if(isSurface(id)){url.searchParams.set('section','profile');url.searchParams.set('profileView',id)}else url.searchParams.delete('profileView');return url}
  function embedded(win){try{return win.parent!==win&&new URLSearchParams(win.location.search).get('embedded')==='profile'&&win.parent.location.origin===win.location.origin}catch(_){return false}}
  function createController(win){let current=null;
-  function leave(){if(!current)return;win.removeEventListener('resize',current.fit);win.visualViewport?.removeEventListener('resize',current.fit);current.disconnectBack?.();current.pane.remove();current=null;win.document.body.classList.remove('bh-profile-surface-open')}
+  function leave(){if(!current)return;win.bizhuntScrollNav?.detachFrame();win.removeEventListener('resize',current.fit);win.visualViewport?.removeEventListener('resize',current.fit);current.disconnectBack?.();current.pane.remove();current=null;win.document.body.classList.remove('bh-profile-surface-open')}
   function show({id,owner,root,nav,onBack}){
    if(!isSurface(id)||!owner||!root)return false;
    if(current?.id===id&&current.owner===owner&&current.frame.isConnected){current.fit();return true}
@@ -15,13 +15,13 @@
    const title=doc.createElement('h2');title.className='section bh-profile-surface-title';title.textContent=s.title;title.hidden=id==='groups';
    const frame=doc.createElement('iframe');frame.className='bh-profile-surface-frame';frame.title=s.title;frame.src=surfaceUrl(id,win.location.href);frame.setAttribute('allow','clipboard-write; web-share');
    pane.append(back,title,frame);root.replaceChildren(pane);doc.body.classList.add('bh-profile-surface-open');win.scrollTo(0,0);
-   const fit=()=>{if(!frame.isConnected)return;const top=frame.getBoundingClientRect().top,navTop=nav?.getBoundingClientRect().top??win.innerHeight;const bottom=Math.min(navTop,win.visualViewport?.height??win.innerHeight);frame.style.height=Math.max(180,Math.floor(bottom-top-8))+'px'};
+   const fit=()=>{if(!frame.isConnected)return;const top=frame.getBoundingClientRect().top,navTop=win.bizhuntScrollNav?.hidden()?win.innerHeight:(nav?.offsetHeight?win.innerHeight-nav.offsetHeight:(nav?.getBoundingClientRect().top??win.innerHeight));const bottom=Math.min(navTop,win.visualViewport?.height??win.innerHeight);frame.style.height=Math.max(180,Math.floor(bottom-top-8))+'px'};
    let disconnectBack=null;
    if(id==='groups'){
     let observer=null;
     const childBack=()=>{try{return frame.contentDocument?.querySelector('#view [data-community-back]')||null}catch(_){return null}};
     const updateBack=()=>{if(!frame.isConnected)return;const action=childBack();back.textContent=action?'← Back':'← Back to Profile';if(action&&!action.hidden)action.hidden=true};
-    const connectBack=()=>{observer?.disconnect();updateBack();try{const view=frame.contentDocument?.getElementById('view');if(view&&win.MutationObserver){observer=new win.MutationObserver(updateBack);observer.observe(view,{childList:true,subtree:true})}}catch(_){}};
+    const connectBack=()=>{observer?.disconnect();updateBack();win.bizhuntScrollNav?.attachFrame(frame,fit);try{const view=frame.contentDocument?.getElementById('view');if(view&&win.MutationObserver){observer=new win.MutationObserver(updateBack);observer.observe(view,{childList:true,subtree:true})}}catch(_){}};
     frame.addEventListener('load',connectBack);back.onclick=()=>{const action=childBack();if(action)action.click();else onBack()};
     disconnectBack=()=>{observer?.disconnect();frame.removeEventListener('load',connectBack)};
    }
