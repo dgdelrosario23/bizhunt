@@ -1,0 +1,60 @@
+/* Communities 2.0 — responsive directory, group header and compact social cards. */
+html[data-bh-surface="communities"]{--cv2-ink:#09163d;--cv2-muted:#64718d;--cv2-surface:#fff;--cv2-soft:#eef3fb;--cv2-line:#dfe7f4;--cv2-blue:#0839c9}
+html[data-bh-theme="dark"][data-bh-surface="communities"]{--cv2-ink:#f1f5f9;--cv2-muted:#a4b9dd;--cv2-surface:#1e293b;--cv2-soft:#263449;--cv2-line:#334155;--cv2-blue:#93c5fd}
+html[data-bh-surface="communities"] .btn:not(.alt):not(:disabled){background:#0839c9;color:#fff}
+.community-directory-header{margin-bottom:12px}
+.community-directory-header h2{font-size:23px;color:var(--cv2-ink)}
+.community-v2-search{display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--cv2-surface);border:1px solid var(--cv2-line);border-radius:13px;margin:0 0 12px}
+.community-v2-search>span{font-size:25px;color:var(--cv2-muted)}
+.community-v2-search input{width:100%;min-width:0;min-height:43px;border:0!important;background:transparent!important;color:var(--cv2-ink);padding:8px 0;font:inherit;outline-offset:2px}
+.community-directory-tabs button[aria-selected=true]{background:#0839c9!important;color:white!important}
+.community-directory-card.community-v2-card{padding:0;display:block;overflow:hidden;border-radius:16px;box-shadow:0 3px 10px #09163d09}
+.community-v2-cover,.community-v2-group-cover{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;background:linear-gradient(120deg,#12306c,#315bd0);color:#fff;text-align:left;overflow:hidden}
+.community-v2-cover>span,.community-v2-group-cover>span{font-size:36px;line-height:1}
+.community-v2-cover small,.community-v2-group-cover small{font-size:12px;font-weight:750;color:#eaf0ff;text-align:right}
+.community-v2-card-row{display:flex;align-items:center;gap:10px;padding:12px}
+.community-v2-card .community-directory-avatar,.community-v2-group .community-directory-avatar{background:#12306c;color:#fff;border-radius:12px;width:44px;height:44px;flex:0 0 44px;font-weight:850}
+.community-v2-card .community-directory-info{min-width:0;flex:1}
+.community-v2-card .community-directory-info strong{font-size:15px;line-height:1.25;color:var(--cv2-ink)}
+.community-v2-card .community-directory-meta{font-size:12px}
+.community-directory-badge.is-member{background:#d7f7c9!important;color:#14532d!important}
+.community-v2-group.card{padding:0!important;overflow:hidden;border-radius:17px;border-color:var(--cv2-line);margin:0 0 12px;background:var(--cv2-surface)}
+.community-v2-group-cover{min-height:79px;padding:19px 16px}
+.community-v2-group-title{display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:13px 14px 5px}
+.community-v2-group-title>div{min-width:0}
+.community-v2-group-title h2{font-size:19px;line-height:1.25;margin:0;color:var(--cv2-ink);overflow-wrap:anywhere}
+.community-v2-group-title .muted{margin:4px 0;font-size:12px}
+.community-v2-group .community-v2-description{color:var(--cv2-muted);font-size:13px;line-height:1.4;margin:5px 14px 10px}
+.community-v2-group .community-v2-description:empty{display:none}
+.community-v2-group .community-v2-membership{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px;margin:8px 0}
+.community-v2-membership .pill{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px}
+.community-v2-membership .community-v2-joined{background:#d7f7c9!important;color:#14532d!important}
+.community-v2-id{display:flex;align-items:center;justify-content:center;text-decoration:none;background:transparent!important;color:var(--cv2-blue)!important;border:1px solid var(--cv2-blue);border-radius:12px;min-height:40px;padding:7px 10px}
+.community-v2-group .community-header-actions{padding:4px 14px 13px}
+.community-v2-group #join{margin:0 14px 14px;width:calc(100% - 28px)}
+.community-tabs{gap:0;margin:0 0 13px;border-bottom:1px solid var(--cv2-line)}
+.community-tabs .btn{border:0!important;border-radius:0!important;background:transparent!important;color:var(--cv2-muted)!important;box-shadow:none}
+.community-tabs .btn[aria-selected=true]{background:transparent!important;color:var(--cv2-blue)!important;border-bottom:3px solid var(--cv2-blue)!important}
+.feed-header h2,#partnersSection>.row h2{font-size:17px;color:var(--cv2-ink)}
+.feed-create-trigger{background:#0839c9!important;color:#fff!important;border-color:#0839c9!important;border-radius:13px}
+.community-v2-author{display:flex;align-items:center;gap:9px;min-width:0}
+.community-v2-author>div{min-width:0}
+.community-v2-author-avatar{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#e8efff;color:#0839c9;font-size:13px;font-weight:850}
+.feed-post-card,.partner-card{border-radius:16px!important;border-color:var(--cv2-line)!important;background:var(--cv2-surface)!important;box-shadow:none!important}
+.partner-card .partner-symbol{border-radius:13px;background:var(--cv2-soft)}
+.partner-card .partner-actions{gap:8px;flex-wrap:wrap}
+.community-v2-partner-link{color:var(--cv2-blue)!important;font-size:13px;font-weight:750;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:6px 0}
+.community-v2-event{border:1px solid var(--cv2-line);border-radius:15px;background:var(--cv2-surface);padding:12px;margin:10px 0}
+.community-v2-event-head{display:flex;align-items:center;gap:11px}
+.community-v2-event-head>div:last-child{min-width:0;flex:1}
+.community-v2-event-head strong{font-size:15px;color:var(--cv2-ink);overflow-wrap:anywhere}
+.community-v2-event-head p{margin:4px 0 2px;font-size:12px}
+.community-v2-date{display:grid;text-align:center;flex:0 0 51px;border:1px solid var(--cv2-line);border-radius:10px;overflow:hidden;background:var(--cv2-soft)}
+.community-v2-date small{background:#0839c9;color:#fff;font-size:12px;padding:5px}
+.community-v2-date strong{padding:7px 4px;font-size:23px;color:var(--cv2-ink)}
+.community-v2-event .row .btn{flex:1;min-height:40px;font-size:12px}
+html[data-bh-theme="dark"] .community-v2-author-avatar{background:#273d68;color:#c7d2fe}
+
+.partner-card .partner-symbol{position:relative;overflow:hidden;width:65px;height:65px;flex:0 0 65px}
+.partner-card .partner-symbol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.partner-card .partner-symbol img[hidden]{display:none!important}
