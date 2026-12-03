@@ -20,9 +20,9 @@
   function apply(hidden){
    const body=doc.body;if(!body)return;
    const changed=body.classList.contains("bh-scroll-nav-hidden")!==hidden;
-   if(hidden){const nav=doc.getElementById("nav"),dock=doc.getElementById("discoverViewDock");const height=(nav?.getBoundingClientRect().height||80)+(dock&&!dock.hidden?dock.getBoundingClientRect().height:0)+28;body.style.setProperty("--bh-scroll-nav-travel",height+"px")}
+   if(hidden){const nav=doc.getElementById("nav");const height=(nav?.getBoundingClientRect().height||80)+28;body.style.setProperty("--bh-scroll-nav-travel",height+"px")}
    body.classList.toggle("bh-scroll-nav-hidden",hidden);
-   for(const id of ["nav","discoverViewDock"]){const node=doc.getElementById(id);if(node)node.inert=hidden}
+   const nav=doc.getElementById("nav");if(nav)nav.inert=hidden;const dock=doc.getElementById("discoverViewDock");if(dock)dock.inert=false;
    if(changed)onFrameLayout?.();
   }
   function reset(w=frame?.contentWindow||win){let y=0;try{y=position(w).y}catch(_){}state=initial(y);apply(false)}
