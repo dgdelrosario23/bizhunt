@@ -1,24 +1,12 @@
 /* Discover 2.0 — scoped to the discovery controls and cards. */
-#discoverIntro.is-visible{background:transparent!important;color:#09163d!important;border-radius:0!important;padding:16px 18px 0!important}
-#discoverIntro h1{font-size:27px!important;letter-spacing:-.035em;font-weight:850}
-#discoverIntro p{color:#64718d;font-size:13px}
-#view .discover-location-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-#view .discover-location-row label{font-size:13px;font-weight:750}
-#view #discoverCity{min-width:0;max-width:65%;min-height:40px;padding:8px 12px;border:1px solid #dfe7f4;border-radius:12px;background:#fff;color:#09163d;font:inherit;font-size:13px;font-weight:650}
 #view .discover-search-wrap{margin:0 0 10px}
 #view .discover-search-box{border-radius:14px!important;border:1px solid #dfe7f4!important;background:#fff!important}
-#view .discover-sticky-filters,#view .discover-sticky-filters.smart-toolbar-visible{display:block!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important}
+#view .discover-sticky-filters,#view .discover-sticky-filters.smart-toolbar-visible{display:block!important;position:sticky!important;top:var(--discover-header-height,56px)!important;left:auto!important;width:100%!important;max-width:none!important;margin:0 0 12px!important;padding:6px 0!important;border:0!important;border-radius:0!important;box-shadow:0 5px 9px #09163d0a!important;background:#f7f9ff!important;backdrop-filter:none!important;z-index:940!important;animation:none!important;overflow:visible!important}
 #view .discover-sticky-filters .chips{padding:5px 0 8px!important;gap:7px}
 #view .discover-sticky-filters .chip{background:#fff;border:1px solid #dfe7f4;color:#09163d;padding:8px 13px;min-height:38px}
 #view .discover-sticky-filters .chip.active{background:#0839c9;color:white;border-color:#0839c9}
-#view .discover-deal-teaser{display:flex;align-items:stretch;justify-content:space-between;gap:12px;width:100%;overflow:hidden;border:0;border-radius:18px;background:#09163d;color:#fff;text-align:left;padding:0;margin:0 0 16px;min-height:98px}
-#view .discover-deal-teaser>span{display:flex;flex-direction:column;justify-content:center;padding:14px;flex:1;min-width:0;gap:5px}
-#view .discover-deal-teaser small{font-size:10px;letter-spacing:.08em;color:#f0b928;font-weight:850}
-#view .discover-deal-teaser strong{font-size:18px;line-height:1.18;overflow-wrap:anywhere}
-#view .discover-deal-teaser>span>span{font-size:12px;line-height:1.35;color:#e7edff}
-#view .discover-deal-teaser img{width:35%;object-fit:cover}
-#view .spotlight-featured{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 13px!important}
-#view .spotlight-featured .spotlight-heading h3{font-size:19px!important;line-height:1.2;letter-spacing:-.02em}
+#view .spotlight-featured{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px 8px!important;margin:0 0 13px!important;border-radius:0!important;overflow:visible!important}
+#view .spotlight-featured .spotlight-heading h3{font-size:19px!important;line-height:1.3!important;letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere}
 #view .spotlight-featured .spotlight-card{flex:0 0 min(86%,330px)!important;border-radius:17px!important;overflow:hidden}
 #view .spotlight-featured .spotlight-media{height:144px!important}
 #view .spotlight-featured .spotlight-copy{padding:10px 12px!important}
@@ -26,8 +14,8 @@
 #view .discover-collection-link{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid #dfe7f4;background:#fff;color:#0839c9;border-radius:12px;padding:11px 13px;font-weight:750;margin:0 0 10px}
 #view .discover-results-heading{margin:8px 0}
 #view .discover-results-heading h3{margin:0;font-size:19px}
-#view .discover-view-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:0 0 12px!important;width:100%!important;border:1px solid #dfe7f4;border-radius:13px!important;background:#eaf0fb}
-#view .discover-view-switch button.active{background:#0839c9!important;color:#fff!important}
+#discoverViewDock .discover-view-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:0!important;width:100%!important;border:1px solid #dfe7f4;border-radius:13px 13px 0 0!important;background:#eaf0fb}
+#discoverViewDock .discover-view-switch button.active{background:#0839c9!important;color:#fff!important}
 #view .discover-result-card{position:relative;margin:0 0 10px}
 #view .discover-result-card .compact-shop{padding:11px 48px 11px 11px;align-items:flex-start;gap:12px;border-radius:17px;box-shadow:0 2px 8px #09163d08}
 #view .discover-result-card .compact-shop-media{flex:0 0 100px;width:100px;height:105px}
@@ -41,11 +29,21 @@
 #view #discoverCollections{scroll-margin-top:76px}
 #view #discoverMap{border-radius:18px;min-height:320px}
 #discoverViewDock[hidden]{display:none!important}
-html[data-bh-theme="dark"] #discoverIntro.is-visible{color:#f8fafc!important}
-html[data-bh-theme="dark"] #discoverIntro p{color:#b6c3d5}
-html[data-bh-theme="dark"] #view #discoverCity,html[data-bh-theme="dark"] #view .discover-search-box,html[data-bh-theme="dark"] #view .discover-sticky-filters .chip:not(.active),html[data-bh-theme="dark"] #view .discover-collection-link{background:#1e293b!important;color:#f8fafc!important;border-color:#334155!important}
+html[data-bh-theme="dark"] #view .discover-search-box,html[data-bh-theme="dark"] #view .discover-sticky-filters .chip:not(.active),html[data-bh-theme="dark"] #view .discover-collection-link{background:#1e293b!important;color:#f8fafc!important;border-color:#334155!important}
 html[data-bh-theme="dark"] #view .discover-rating{color:#f6cb63}
 html[data-bh-theme="dark"] #view .discover-verified,html[data-bh-theme="dark"] #view .discover-quick-save{color:#93c5fd}
 html[data-bh-theme="dark"] #view .discover-quick-save[aria-pressed=true]{background:#253d73}
-html[data-bh-theme="dark"] #view .discover-view-switch{background:#1e293b;border-color:#334155}
+html[data-bh-theme="dark"] #discoverViewDock .discover-view-switch{background:#1e293b;border-color:#334155}
 @media(max-width:360px){#view .discover-result-card .compact-shop-media{width:76px;height:86px;flex-basis:76px}#view .discover-result-card .compact-shop{gap:8px;padding-left:8px}#view .discover-result-card .compact-shop-name{font-size:14px}#view .spotlight-featured .spotlight-media{height:124px!important}}
+
+/* Discover 2.1: sticky filter row and persistent view dock. */
+.app.bh-discover-root{padding-bottom:var(--discover-bottom-space,170px)!important}
+.app.bh-discover-root #view{animation:none!important;transform:none!important}
+.app.bh-discover-root main{padding-top:10px}
+#view .spotlight-featured .spotlight-heading{padding:0 4px;align-items:flex-start;gap:10px!important}
+#view .spotlight-featured .spotlight-heading>div{min-width:0;flex:1}
+#view .spotlight-featured .spotlight-count{flex:none;white-space:nowrap}
+#discoverViewDock{padding:0 8px!important;background:#fff!important}
+#discoverViewDock .discover-view-switch button.active{background:#0839c9!important;color:white!important}
+html[data-bh-theme="dark"] #view .discover-sticky-filters,html[data-bh-theme="dark"] #view .discover-sticky-filters.smart-toolbar-visible{background:#0f172a!important}
+html[data-bh-theme="dark"] #discoverViewDock{background:#0f172a!important}
