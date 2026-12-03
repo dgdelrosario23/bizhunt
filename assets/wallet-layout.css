@@ -104,3 +104,37 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-card .st
 #view .wallet-page .idcard-actions .btn{background:transparent!important;color:#fff!important;border:1px solid #dce8ff;border-radius:12px}
 #view .wallet-page .community-id-qr{background:white!important;color:#24345e!important;margin:8px 12px 12px;padding:10px;border-radius:12px}
 #view .wallet-page .community-id-qr p{color:#52617e!important}
+
+/* Voucher filters reuse the Discover-style deal dropdown. */
+#view .wallet-voucher-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;position:relative;z-index:20}
+#view .wallet-voucher-current{font-size:13px;font-weight:700;color:var(--wallet-muted)}
+#view .wallet-voucher-toolbar .wallet-voucher-menu{flex:none}
+#view .wallet-voucher-terms{margin-top:9px;color:var(--wallet-muted);font-size:12px}
+#view .wallet-voucher-terms>summary{width:max-content;max-width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+#view .wallet-voucher-terms .wallet-voucher-details{margin-top:5px;padding-top:8px}
+#view .wallet-voucher-terms:not([open])>.wallet-voucher-details{display:none}
+/* Digital community identity: actual community name and member data. */
+.wallet-real-id.community-id-card{background:#12306c!important;border:1px solid #3d5b91!important;border-radius:19px!important;overflow:hidden;color:#fff!important;box-shadow:0 5px 16px #09163d18}
+.wallet-real-id .wallet-id-face{position:relative;isolation:isolate;padding:16px;background:linear-gradient(135deg,#0d2254 0%,#173d80 100%);overflow:hidden}
+.wallet-real-id .wallet-id-face:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-144px;bottom:-167px;border:34px solid #ffffff0c;border-radius:50%;box-shadow:0 0 0 25px #ffffff07}
+.wallet-real-id .wallet-id-heading{display:flex;gap:10px;align-items:center;padding:0 0 12px;border-bottom:1px solid #ffffff25;margin-bottom:14px}
+.wallet-real-id .wallet-id-mark{flex:0 0 34px;height:34px;display:grid;place-items:center;background:#ffffff17;color:#ffda59;border:1px solid #ffffff25;border-radius:10px;font-size:23px}
+.wallet-real-id .wallet-id-heading>div{min-width:0}
+.wallet-real-id .wallet-id-heading strong{display:block;color:#fff!important;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.wallet-real-id .wallet-id-heading small{display:block;color:#c2d4f5!important;font-size:11px;line-height:1.3;margin-top:3px}
+.wallet-real-id .wallet-id-identity{display:flex;align-items:flex-start;gap:14px}
+.wallet-real-id .wallet-id-photo{width:75px;height:94px;flex:0 0 75px;border:2px solid #eaf0ff;border-radius:11px;background:#c2d4f5;color:#12306c;display:grid;place-items:center;overflow:hidden;font-size:25px;font-weight:850}
+.wallet-real-id .wallet-id-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0!important}
+.wallet-real-id .wallet-id-fields{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.wallet-real-id .wallet-id-label{color:#c2d4f5!important;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:650}
+.wallet-real-id .wallet-id-name{color:white!important;font-size:17px;line-height:1.25;overflow-wrap:anywhere;margin-bottom:5px}
+.wallet-real-id .wallet-id-number{color:#f1f5ff!important;font-size:12px;font-weight:750;letter-spacing:.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wallet-real-id .wallet-id-active{display:inline-block;background:#d7f7c9;color:#14532d!important;font-size:11px;font-weight:750;padding:5px 8px;border-radius:99px;margin-top:5px}
+.wallet-real-id .wallet-id-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:10px 14px 13px;background:#10295e}
+.wallet-real-id .wallet-id-actions .btn{min-height:44px;margin:0;padding:9px 8px;border-radius:12px;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px}
+.wallet-real-id .wallet-id-actions .wallet-id-primary{background:#fff!important;color:#12306c!important;border:1px solid #fff}
+.wallet-real-id .wallet-id-actions .wallet-id-secondary{background:#ffffff12!important;color:#fff!important;border:1px solid #a9c2ed}
+.wallet-real-id .wallet-id-actions svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wallet-real-id .community-id-qr:not([hidden]){background:#fff!important;color:#24345e!important;margin:0 13px 13px;padding:12px;border-radius:12px}
+.wallet-real-id .community-id-qr p{color:#52617e!important}
+@media(max-width:360px){.wallet-real-id .wallet-id-face{padding:13px}.wallet-real-id .wallet-id-photo{width:65px;height:83px;flex-basis:65px}.wallet-real-id .wallet-id-identity{gap:10px}.wallet-real-id .wallet-id-name{font-size:15px}}
