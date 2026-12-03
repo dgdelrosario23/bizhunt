@@ -1,0 +1,40 @@
+/* Notifications 2.0, retaining the shared app shell. */
+#bhNotificationOverlay{padding:var(--bh-notify-top,64px) 0 var(--bh-notify-bottom,92px);align-items:stretch;box-sizing:border-box;background:rgba(9,22,61,.08)}
+#bhNotificationOverlay .bh-notification-dialog{width:min(100%,520px);max-height:none;height:100%;border-radius:0;box-shadow:none;background:#f7f9ff;color:#09163d}
+#bhNotificationOverlay .bh-notification-top{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:10px 14px 8px}
+#bhNotificationOverlay .bh-notification-top h2{font-size:21px;flex:1;min-width:0}
+#bhNotificationOverlay .bh-notification-close{width:34px;height:40px;flex:none;background:transparent;font-size:32px;line-height:1}
+#bhNotificationOverlay #bhNotificationMarkAll{white-space:nowrap;color:#0839c9;font-size:11px;padding:8px 0}
+#bhNotificationOverlay .bh-notification-actions{padding:0 14px 10px;display:block;border:0}
+#bhNotificationOverlay .bh-notification-filters{display:flex;gap:6px;background:transparent;padding:3px 0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#bhNotificationOverlay .bh-notification-filters button{flex:none;min-height:35px;padding:7px 12px;background:#edf2fb;border:1px solid #dfe7f4;border-radius:999px;color:#24345e;font-size:12px}
+#bhNotificationOverlay .bh-notification-filters button[aria-pressed=true]{background:#0839c9!important;border-color:#0839c9!important;color:white!important;box-shadow:none}
+#bhNotificationOverlay .bh-notification-list{padding:0 14px 14px}
+#bhNotificationOverlay .bh-notification-group{font-size:15px;text-transform:none;letter-spacing:0;color:#09163d;padding:12px 0 8px}
+#bhNotificationOverlay .bh-notification-item{gap:10px;padding:12px!important;border:1px solid #dfe7f4;border-radius:15px;margin-bottom:8px;background:#fff}
+#bhNotificationOverlay .bh-notification-item.is-unread{background:#eaf0ff;border-color:#d9e4ff}
+#bhNotificationOverlay .bh-notification-icon{width:42px;height:42px;border-radius:12px;background:#12306c;color:#ffda59;font-size:22px}
+#bhNotificationOverlay .bh-notification-title{display:flex;align-items:center;gap:7px}
+#bhNotificationOverlay .bh-notification-title strong{font-size:14px;flex:1}
+#bhNotificationOverlay .bh-notification-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#0839c9}
+#bhNotificationOverlay .bh-notification-copy p{font-size:13px;margin:5px 0 7px;color:#43537c;line-height:1.4}
+#bhNotificationOverlay .bh-notification-go{color:#0839c9}
+#view .bh-notification-pref{min-height:62px;padding:11px 0;border-bottom:1px solid #dfe7f4}
+#view .bh-notification-pref:last-child{border-bottom:0}
+#view .bh-notification-pref>span{display:grid;gap:4px}
+#view .bh-notification-pref strong{font-size:14px}
+#view .bh-notification-pref small{font-size:12px;line-height:1.4;color:#64718d}
+#view .bh-notification-pref input{appearance:none;width:42px;height:24px;border-radius:99px;background:#b5bfd0;position:relative;border:0;cursor:pointer;transition:background .15s}
+#view .bh-notification-pref input:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .15s}
+#view .bh-notification-pref input:checked{background:#0839c9}
+#view .bh-notification-pref input:checked:after{transform:translateX(18px)}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-dialog{background:#0f172a;color:#f1f5f9}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-group{color:#f1f5f9}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-item{background:#1e293b;border-color:#334155}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-item.is-unread{background:#243652;border-color:#35517f}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-filters button{background:#1e293b;border-color:#334155;color:#b6c3d5}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-copy p,html[data-bh-theme="dark"] #view .bh-notification-pref small{color:#a4b9dd}
+html[data-bh-theme="dark"] #bhNotificationOverlay #bhNotificationMarkAll,html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-go{color:#93c5fd}
+html[data-bh-theme="dark"] #bhNotificationOverlay .bh-notification-dot{background:#93c5fd}
+html[data-bh-theme="dark"] #view .bh-notification-pref{border-color:#334155}
+@media(max-width:360px){#bhNotificationOverlay .bh-notification-top h2{font-size:18px}#bhNotificationOverlay .bh-notification-filters button{padding:7px 10px}}
