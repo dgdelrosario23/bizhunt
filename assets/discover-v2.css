@@ -1,7 +1,7 @@
 /* Discover 2.0 — scoped to the discovery controls and cards. */
 #view .discover-search-wrap{margin:0 0 10px}
 #view .discover-search-box{border-radius:14px!important;border:1px solid #dfe7f4!important;background:#fff!important}
-#view .discover-sticky-filters,#view .discover-sticky-filters.smart-toolbar-visible{display:block!important;position:sticky!important;top:var(--discover-header-height,56px)!important;left:auto!important;width:100%!important;max-width:none!important;margin:0 0 12px!important;padding:6px 0!important;border:0!important;border-radius:0!important;box-shadow:0 5px 9px #09163d0a!important;background:#f7f9ff!important;backdrop-filter:none!important;z-index:940!important;animation:none!important;overflow:visible!important}
+#view .discover-sticky-filters,#view .discover-sticky-filters.smart-toolbar-visible{display:block!important;position:sticky!important;top:var(--discover-header-height,56px)!important;left:auto!important;width:100%!important;max-width:none!important;margin:0 0 12px!important;padding:6px 8px!important;border:1px solid #dfe7f4!important;border-radius:14px!important;box-shadow:0 5px 9px #09163d0a!important;background:#eaf0fb!important;backdrop-filter:none!important;z-index:940!important;animation:none!important;overflow:visible!important}
 #view .discover-sticky-filters .chips{padding:5px 0 8px!important;gap:7px}
 #view .discover-sticky-filters .chip{background:#fff;border:1px solid #dfe7f4;color:#09163d;padding:8px 13px;min-height:38px}
 #view .discover-sticky-filters .chip.active{background:#0839c9;color:white;border-color:#0839c9}
@@ -45,14 +45,14 @@ html[data-bh-theme="dark"] #discoverViewDock .discover-view-switch{background:#1
 #view .spotlight-featured .spotlight-count{flex:none;white-space:nowrap}
 #discoverViewDock{padding:0 12px!important;background:transparent!important;bottom:calc(var(--bizhunt-nav-height,76px) + 8px)!important}
 #discoverViewDock .discover-view-switch button.active{background:#0839c9!important;color:white!important}
-html[data-bh-theme="dark"] #view .discover-sticky-filters,html[data-bh-theme="dark"] #view .discover-sticky-filters.smart-toolbar-visible{background:#0f172a!important}
+html[data-bh-theme="dark"] #view .discover-sticky-filters,html[data-bh-theme="dark"] #view .discover-sticky-filters.smart-toolbar-visible{background:#1e293b!important;border-color:#334155!important}
 html[data-bh-theme="dark"] #discoverViewDock{background:transparent!important}
 
 /* Discover control spacing, contrast and floating dock finish. */
 #view .discover-toolbar-row>.chips .chip[data-category="All"]{min-width:52px!important;text-align:center}
 #view .discover-toolbar-row>.filterbar{padding-right:4px!important}
-#view .discover-toolbar-row .filterbar .discover-sort-control{flex:0 0 80px!important;width:80px!important;min-width:80px!important}
-#view .discover-toolbar-row .filterbar .sort-dropdown>summary{padding:0 12px!important;gap:7px!important}
+#view .discover-toolbar-row .filterbar .discover-sort-control{flex:0 0 auto!important;width:auto!important;min-width:0!important}
+#view .discover-toolbar-row .filterbar .sort-dropdown>summary{padding:0 11px!important;gap:7px!important;justify-content:center!important;white-space:nowrap}
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters>summary:after,
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .sort-dropdown>summary:after{border-right-color:#c7d2fe!important;border-bottom-color:#c7d2fe!important}
 #discoverViewDock .discover-view-switch{border-radius:14px!important;box-shadow:0 4px 12px #09163d16}
