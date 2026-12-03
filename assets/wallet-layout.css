@@ -25,3 +25,82 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .walle
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .wallet-overview-item strong,html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .wallet-history-icon,html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .wallet-sync-retry{color:#c7d2fe}
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .wallet-card .bh-progress-track span{background:#ffda59}html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-page .wallet-card .wallet-redeem{background:#fff!important;color:#273880!important}
 @media(max-width:360px){#view .wallet-page .wallet-overview-item span{font-size:9.5px}#view .wallet-page .wallet-card{padding:12px}#view .wallet-page .wallet-card .wallet-identity h3{font-size:15px}}
+
+/* Wallet 2.3 — photo loyalty cards, ticket vouchers and compact history. */
+#view .wallet-page .wallet-top-controls{gap:8px;align-items:stretch;margin:0 0 14px}
+#view .wallet-page .wallet-top-controls .wallet-tabs{flex:1;min-width:0;margin:0;gap:3px}
+#view .wallet-page .wallet-top-controls .wallet-tabs button{font-size:12px;padding:6px 2px;gap:3px;white-space:nowrap}
+#view .wallet-page .wallet-top-controls .wallet-history-icon{flex:0 0 42px;height:auto;min-height:44px}
+#view .wallet-page .wallet-tabs button.active{background:#0839c9;color:white}
+#view .wallet-page .wallet-v2-card{padding:0!important;overflow:hidden;background:var(--wallet-surface)!important;border:1px solid var(--wallet-line)!important;border-radius:19px!important;box-shadow:none!important;color:var(--wallet-text)!important}
+#view .wallet-v2-card-tap{display:block;width:100%;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+#view .wallet-v2-banner{position:relative;overflow:hidden;min-height:110px;background:var(--wallet-brand,#24377d);color:white;display:flex;align-items:flex-end}
+#view .wallet-v2-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#view .wallet-v2-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,39,.78),rgba(7,18,39,.28))}
+#view .wallet-v2-banner-content{position:relative;z-index:1;padding:13px 14px;width:100%}
+#view .wallet-v2-brand{display:flex;align-items:center;gap:9px;min-width:0}
+#view .wallet-v2-brand>div{min-width:0}
+#view .wallet-v2-brand strong{display:block;color:#fff;font-size:19px;overflow-wrap:anywhere;line-height:1.25}
+#view .wallet-v2-brand small{display:block;color:#edf3ff;font-size:12px;margin-top:3px}
+#view .wallet-v2-logo{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#ffffff25;border-radius:10px;overflow:hidden}
+#view .wallet-v2-logo img{width:100%;height:100%;object-fit:cover}
+#view .wallet-v2-ready{display:inline-block;margin-top:9px;border-radius:999px;background:#d7f7c9;color:#14532d;padding:5px 9px;font-weight:750;font-size:11px}
+#view .wallet-v2-card-body{padding:12px 14px;color:var(--wallet-text);background:var(--wallet-surface)}
+#view .wallet-v2-card-body>strong{font-size:14px}
+#view .wallet-page .wallet-v2-card .wallet-progress{padding:8px 0 2px}
+#view .wallet-v2-card .stamps span{width:30px;height:30px;border:1.5px solid #9baac5;color:transparent;background:transparent;font-size:17px}
+#view .wallet-v2-card .stamps .done{background:#f5a900;border-color:#f5a900;color:#fff}
+#view .wallet-v2-card-actions{padding:0 14px 13px}
+#view .wallet-v2-card-actions .btn,#view .wallet-v2-detail>.btn{min-height:44px;border-radius:13px}
+#view .wallet-v2-detail>.btn{margin:0 0 8px}
+#view .wallet-v2-detail .wallet-v2-banner{min-height:140px}
+#view .wallet-v2-detail .wallet-v2-card-body{text-align:center}
+#view .wallet-v2-detail .wallet-progress .stamps{margin:auto}
+#view .wallet-v2-reward-detail{display:flex;align-items:center;gap:12px;border-radius:16px}
+#view .wallet-v2-reward-icon{display:grid;place-items:center;width:50px;height:50px;flex:none;border-radius:13px;background:var(--wallet-soft);font-size:25px}
+#view .wallet-v2-reward-detail h3,#view .wallet-v2-requirements h3{margin:3px 0;font-size:17px;color:var(--wallet-text)}
+#view .wallet-v2-reward-detail small,#view .wallet-v2-reward-detail p,#view .wallet-v2-requirements p{font-size:13px;color:var(--wallet-muted);margin:4px 0;line-height:1.4}
+#view .wallet-v2-voucher-filter{display:block;margin:0 0 12px}
+#view .wallet-v2-voucher-filter select{width:100%;min-height:42px;border:1px solid var(--wallet-line);border-radius:13px;padding:9px 12px;background:var(--wallet-surface);color:var(--wallet-text);font:inherit;font-weight:650}
+#view .wallet-v2-ticket{background:#f6f8ff!important;border-color:#d4def4!important;border-radius:17px!important}
+#view .wallet-v2-ticket.guaranteed{background:#f0faee!important;border-color:#b9dfb1!important}
+#view .wallet-v2-ticket.limited{background:#fff9ed!important;border-color:#f0d69d!important}
+#view .wallet-v2-ticket .wallet-voucher-main strong{font-size:18px;line-height:1.3;color:var(--wallet-text)}
+#view .wallet-v2-ticket .wallet-voucher-logo{width:44px;height:44px;flex-basis:44px}
+#view .wallet-v2-voucher-type{display:inline-block;align-self:flex-start;background:#d8f0d5;color:#166534;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:750}
+#view .wallet-v2-ticket.limited .wallet-v2-voucher-type{background:#ffebae;color:#785009}
+#view .wallet-v2-ticket .wallet-v2-voucher-remaining{font-weight:650}
+#view .wallet-v2-ticket .wallet-voucher-actions [data-voucher-open]{width:100%;background:transparent!important;color:#0839c9!important;border:1px solid #0839c9;border-radius:12px;min-height:42px}
+#view .wallet-page .community-id-card{margin:0 0 13px;border-radius:19px}
+#view .wallet-page .idcard-header{background:#12306c}
+#view .wallet-page .idcard-body{min-height:123px;padding:15px 14px}
+#view .wallet-page .idcard-footer{padding:9px 14px}
+#view .wallet-page .idcard-actions{padding:10px 14px}
+#view .wallet-page .idcard-actions [data-community-id]{flex:1;min-height:42px;font-size:13px}
+#view .wallet-v2-history-tools{display:flex;align-items:flex-start;gap:8px}
+#view .wallet-v2-history-tools label{flex:1;min-width:0}
+#view .wallet-v2-history-tools button{min-height:42px}
+#view .wallet-v2-history-item{display:flex;gap:10px;align-items:center;padding:12px!important;margin:0 0 9px;border-radius:15px!important}
+#view .wallet-v2-history-logo{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;background:var(--wallet-soft);overflow:hidden;font-size:20px}
+#view .wallet-v2-history-logo img{width:100%;height:100%;object-fit:cover}
+#view .wallet-v2-history-item>div{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+#view .wallet-v2-history-item strong{font-size:14px;color:var(--wallet-text)}
+#view .wallet-v2-history-item>div span,#view .wallet-v2-history-item small{font-size:11px;color:var(--wallet-muted)}
+#view .wallet-v2-history-badge{font-size:10px;font-weight:750;white-space:nowrap;border-radius:999px;padding:5px 7px;background:var(--wallet-soft);color:var(--wallet-text)}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-ticket{background:#1e293b!important;border-color:#334155!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-ticket.guaranteed{background:#17362f!important;border-color:#32604f!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-ticket.limited{background:#382e20!important;border-color:#6a5131!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-ticket .wallet-voucher-actions [data-voucher-open]{color:#a5c4ff!important;border-color:#a5c4ff}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-card .stamps .done{color:#fff;background:#f5a900;border-color:#f5a900}
+@media(max-width:360px){#view .wallet-page .wallet-top-controls{gap:5px}#view .wallet-page .wallet-top-controls .wallet-tabs button{font-size:11px;gap:2px}#view .wallet-page .wallet-top-controls .wallet-history-icon{flex-basis:36px;width:36px}#view .wallet-page .wallet-top-controls .wallet-tab-count{min-width:15px;padding:2px 3px;font-size:9px}}
+
+/* Digital ID presentation: brand-specific navy card, clear member status. */
+#view .wallet-page .community-id-card{background:#12306c!important;border-color:#284a85!important;color:#fff}
+#view .wallet-page .idcard-header{background:transparent!important;border-bottom:1px solid #ffffff25}
+#view .wallet-page .idcard-body{background:linear-gradient(135deg,#12306c,#17427d)!important;color:#fff}
+#view .wallet-page .idcard-community,#view .wallet-page .idcard-person,#view .wallet-page .idcard-member-number strong{color:#fff!important}
+#view .wallet-page .idcard-details small,#view .wallet-page .idcard-member-number,#view .wallet-page .idcard-actions small{color:#dce8ff!important}
+#view .wallet-page .idcard-footer{background:#d7f7c9!important;color:#14532d!important}
+#view .wallet-page .idcard-actions .btn{background:transparent!important;color:#fff!important;border:1px solid #dce8ff;border-radius:12px}
+#view .wallet-page .community-id-qr{background:white!important;color:#24345e!important;margin:8px 12px 12px;padding:10px;border-radius:12px}
+#view .wallet-page .community-id-qr p{color:#52617e!important}
