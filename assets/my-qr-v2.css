@@ -1,0 +1,43 @@
+/* My QR 2.0: focused scan card and short checkout instructions. */
+#view .bh-myqr{max-width:440px;margin:0 auto}
+#view .bh-myqr-intro{text-align:center;padding:8px 4px 16px}
+#view .bh-myqr-intro h2{font-size:27px;line-height:1.2;letter-spacing:-.5px;margin:0 0 5px;color:#09163d}
+#view .bh-myqr-intro p{font-size:14px;line-height:1.4;color:#64718d;margin:0}
+#view .bh-myqr-card{padding:18px 16px!important;text-align:center;border-radius:22px!important;box-shadow:0 4px 18px #09163d0b!important}
+#view .bh-myqr-status{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#eaf0fb;color:#52617e;border-radius:999px;font-size:12px;font-weight:750;padding:7px 12px}
+#view .bh-myqr-status>span{width:8px;height:8px;border-radius:50%;background:#8394b2}
+#view .bh-myqr-status.is-ready{background:#e4f7ed;color:#166534}
+#view .bh-myqr-status.is-ready>span{background:#21a566}
+#view .bh-myqr-frame{width:min(100%,250px);margin:16px auto;border:1px solid #dfe7f4;border-radius:20px;padding:10px;background:#fff;box-shadow:0 5px 16px #09163d0d}
+#view .bh-myqr-image{display:flex;align-items:center;justify-content:center;min-height:0!important;aspect-ratio:1;max-width:100%;padding:10px!important;background:#fff!important;color:#273880;border-radius:12px;font-size:13px;overflow:hidden}
+#view .bh-myqr-image canvas,#view .bh-myqr-image img{max-width:100%;height:auto!important;object-fit:contain}
+#view .bh-myqr-placeholder{display:grid;justify-items:center;gap:13px;color:#8198cb;font-size:13px;font-weight:650}
+#view .bh-myqr-placeholder svg{width:64px;height:64px}
+#view .bh-myqr-expiry{margin:0 0 7px;font-size:13px;color:#52617e}
+#view .bh-myqr-expiry strong{font-variant-numeric:tabular-nums;color:#0839c9}
+#view .bh-myqr-track{height:5px;border-radius:99px;background:#eaf0fb;margin:0 auto 9px;max-width:250px;overflow:hidden}
+#view .bh-myqr-track span{display:block;width:100%;height:100%;background:#0839c9;border-radius:99px}
+#view .bh-myqr-manual{margin:0 0 12px;color:#52617e;font-size:12px}
+#view .bh-myqr-manual summary{cursor:pointer;text-decoration:underline;padding:5px}
+#view .bh-myqr-manual .code{overflow-wrap:anywhere;margin:5px 0}
+#view .bh-myqr-generate{min-height:48px;border-radius:14px!important;background:#0839c9!important;color:#fff!important;font-size:15px;font-weight:750;margin:6px 0 0}
+#view .bh-myqr-hint{color:#64718d;font-size:12px;margin:10px 0 0}
+#view .bh-myqr-guide{border-radius:18px!important;padding:15px 16px!important}
+#view .bh-myqr-guide h3{font-size:16px;margin:0 0 12px;color:#09163d}
+#view .bh-myqr-guide ol{list-style:none;display:grid;gap:11px;padding:0;margin:0}
+#view .bh-myqr-guide li{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.4;color:#52617e}
+#view .bh-myqr-guide li>span{display:grid;place-items:center;flex:none;width:26px;height:26px;background:#eaf0fb;color:#0839c9;font-weight:750;border-radius:50%}
+#view .bh-myqr-security{text-align:center;color:#64718d;font-size:12px;line-height:1.4;margin:12px 0}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-intro h2,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-guide h3{color:#f1f5f9}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-intro p,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-hint,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-guide li,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-security,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-expiry,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-manual{color:#a4b9dd}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-status{background:#273449;color:#c7d2fe}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-status.is-ready{background:#174c40;color:#a7f3d0}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-track,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-guide li>span{background:#273449;color:#c7d2fe}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .bh-myqr-expiry strong{color:#93c5fd}
