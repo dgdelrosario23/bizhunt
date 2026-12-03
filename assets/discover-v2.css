@@ -14,7 +14,7 @@
 #view .discover-collection-link{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid #dfe7f4;background:#fff;color:#0839c9;border-radius:12px;padding:11px 13px;font-weight:750;margin:0 0 10px}
 #view .discover-results-heading{margin:8px 0}
 #view .discover-results-heading h3{margin:0;font-size:19px}
-#discoverViewDock .discover-view-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:0!important;width:100%!important;border:1px solid #dfe7f4;border-radius:13px 13px 0 0!important;background:#eaf0fb}
+#discoverViewDock .discover-view-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:0!important;width:100%!important;border:1px solid #dfe7f4;border-radius:14px!important;background:#eaf0fb}
 #discoverViewDock .discover-view-switch button.active{background:#0839c9!important;color:#fff!important}
 #view .discover-result-card{position:relative;margin:0 0 10px}
 #view .discover-result-card .compact-shop{padding:11px 48px 11px 11px;align-items:flex-start;gap:12px;border-radius:17px;box-shadow:0 2px 8px #09163d08}
@@ -37,13 +37,23 @@ html[data-bh-theme="dark"] #discoverViewDock .discover-view-switch{background:#1
 @media(max-width:360px){#view .discover-result-card .compact-shop-media{width:76px;height:86px;flex-basis:76px}#view .discover-result-card .compact-shop{gap:8px;padding-left:8px}#view .discover-result-card .compact-shop-name{font-size:14px}#view .spotlight-featured .spotlight-media{height:124px!important}}
 
 /* Discover 2.1: sticky filter row and persistent view dock. */
-.app.bh-discover-root{padding-bottom:var(--discover-bottom-space,170px)!important}
+.app.bh-discover-root{padding-bottom:calc(var(--discover-bottom-space,170px) + 8px)!important}
 .app.bh-discover-root #view{animation:none!important;transform:none!important}
 .app.bh-discover-root main{padding-top:10px}
 #view .spotlight-featured .spotlight-heading{padding:0 4px;align-items:flex-start;gap:10px!important}
 #view .spotlight-featured .spotlight-heading>div{min-width:0;flex:1}
 #view .spotlight-featured .spotlight-count{flex:none;white-space:nowrap}
-#discoverViewDock{padding:0 8px!important;background:#fff!important}
+#discoverViewDock{padding:0 12px!important;background:transparent!important;bottom:calc(var(--bizhunt-nav-height,76px) + 8px)!important}
 #discoverViewDock .discover-view-switch button.active{background:#0839c9!important;color:white!important}
 html[data-bh-theme="dark"] #view .discover-sticky-filters,html[data-bh-theme="dark"] #view .discover-sticky-filters.smart-toolbar-visible{background:#0f172a!important}
-html[data-bh-theme="dark"] #discoverViewDock{background:#0f172a!important}
+html[data-bh-theme="dark"] #discoverViewDock{background:transparent!important}
+
+/* Discover control spacing, contrast and floating dock finish. */
+#view .discover-toolbar-row>.chips .chip[data-category="All"]{min-width:52px!important;text-align:center}
+#view .discover-toolbar-row>.filterbar{padding-right:4px!important}
+#view .discover-toolbar-row .filterbar .discover-sort-control{flex:0 0 80px!important;width:80px!important;min-width:80px!important}
+#view .discover-toolbar-row .filterbar .sort-dropdown>summary{padding:0 12px!important;gap:7px!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters>summary:after,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .sort-dropdown>summary:after{border-right-color:#c7d2fe!important;border-bottom-color:#c7d2fe!important}
+#discoverViewDock .discover-view-switch{border-radius:14px!important;box-shadow:0 4px 12px #09163d16}
+#discoverBackToTop{bottom:calc(var(--bizhunt-nav-height,76px) + 73px)!important}
