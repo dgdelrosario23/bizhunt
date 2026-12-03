@@ -1,0 +1,31 @@
+/* Mobile design foundation. Presentation only; transaction and access rules unchanged. */
+:root{--bh-mobile-blue:#0839c9;--bh-mobile-navy:#09163d;--bh-mobile-gold:#f0b928}
+html:not([data-bh-theme="dark"]) body{color:var(--bh-mobile-navy);background:#f7f9ff}
+html:not([data-bh-theme="dark"]) .app{background:#f7f9ff}
+html:not([data-bh-theme="dark"]) #view .card,html:not([data-bh-theme="dark"]) #content section{border-color:#dfe7f4}
+html:not([data-bh-theme="dark"]) .btn:not(.alt):not(.danger):not(.green):not(.red):not([disabled]){background:var(--bh-mobile-blue)}
+html[data-bh-surface="customer"] #appHeader,html[data-bh-surface="merchant"] .hero,html[data-bh-surface="cashier"] .hero{position:sticky;top:0;z-index:950;min-height:56px;padding:12px 20px!important;border-radius:0!important;background:var(--bh-mobile-blue)!important;color:#fff;box-shadow:0 2px 8px #09163d16}
+html[data-bh-theme="dark"] #appHeader,html[data-bh-theme="dark"] .hero{background:#12285b!important}
+html[data-bh-surface="merchant"] .hero.compact .logo-mark{display:inline!important}
+html[data-bh-surface="cashier"] .hero .logo{font-size:23px;font-weight:900}
+html[data-bh-surface="cashier"] .hero .logo-mark,html[data-bh-surface="merchant"] .hero .logo-mark{color:var(--bh-mobile-gold)}
+html[data-bh-surface="customer"] #nav button[data-tab="qr"] .nav-icon{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--bh-mobile-blue)!important;color:#fff!important;box-shadow:none!important;align-self:end}
+html[data-bh-surface="customer"] #nav button[data-tab="qr"] .nav-icon svg{width:24px;height:24px}
+html[data-bh-surface="merchant"] #nav button[data-tab="scanner"]>span:first-child,html[data-bh-surface="cashier"] #nav button[aria-label="Scanner"] .nav-icon{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--bh-mobile-blue)!important;color:white!important;display:grid;place-items:center;align-self:end}
+html:not([data-bh-theme="dark"]) #nav button.active,html:not([data-bh-theme="dark"]) #nav button[aria-current="page"]{color:var(--bh-mobile-blue)}
+.bh-merchant-identity,.bh-profile-context-head{display:flex;align-items:center;gap:9px;min-height:48px;min-width:0}
+.bh-merchant-identity{padding:10px 14px;margin:0 0 12px;background:#fff;border:1px solid #dfe7f4;border-radius:14px}
+.bh-merchant-identity strong,.bh-profile-context-head strong{min-width:0;flex:1;overflow-wrap:anywhere;font-size:15px}
+.bh-profile-context-head{justify-content:flex-start}
+.bh-workspace-role{flex:none;font-size:11px;font-weight:750;border:1px solid #f0d890;background:#fff5d5;color:#745111;border-radius:999px;padding:4px 8px}
+.bh-profile-context .bh-profile-switch-trigger,.bh-staff-identity .bh-profile-switch-trigger{background:transparent;border:0;color:var(--bh-mobile-blue);flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.bh-profile-switch-trigger:focus-visible{outline:3px solid #4169e1;outline-offset:2px}
+.bh-staff-identity{margin:0;border-radius:0;border-width:0 0 1px;padding:8px 16px}
+#bhStaffSwitch:empty,#bhStaffMenu:empty{display:none}
+#bhStaffMenu{padding:0 16px}
+html[data-bh-theme="dark"] .bh-merchant-identity{background:#1e293b;color:#f8fafc;border-color:#334155}
+html[data-bh-theme="dark"] .bh-profile-switch-trigger{color:#93c5fd!important}
+@media(max-width:360px){.bh-merchant-identity,.bh-profile-context-head{gap:5px}.bh-workspace-role{padding:3px 6px}.bh-merchant-identity strong,.bh-profile-context-head strong{font-size:13px}}
+
+html[data-bh-surface="customer"] #nav button,html[data-bh-surface="merchant"] #nav button,html[data-bh-surface="cashier"] #nav button{grid-template-rows:44px 16px!important;align-items:center;align-content:center}
+html[data-bh-surface="customer"] .app,html[data-bh-surface="merchant"] .app,html[data-bh-surface="cashier"] main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
