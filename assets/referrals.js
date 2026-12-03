@@ -21,19 +21,20 @@
   ]);
   return {applied:applied.error?null:!!applied.data,invited:invited.error?null:invited.count,earned:earned.error?null:earned.count*XP};
  }
- async function mount(panel,{db,owner,active,href,code='',forget,clipboard}){
+ async function mount(panel,{db,owner,active,href,code='',forget,clipboard,share}){
   if(!panel||!owner||!active())return;
   panel.hidden=false;panel.textContent='Loading referrals…';
   let result,summary;
   try{[result,summary]=await Promise.all([db.rpc('bizhunt_my_referral_code'),status(db,owner).catch(()=>({applied:null,invited:null,earned:null}))])}catch(_){if(active())panel.textContent='Could not load referrals. Refresh and try again.';return}
   if(!active())return;
   const own=normalize(result.data);if(result.error||!own){panel.textContent='Referrals are unavailable. Please try again later.';return}
-  panel.innerHTML='<div class="referral-code-row"><div class="referral-code-label"><small>Your referral code</small><strong>'+own+'</strong></div><button type="button" class="btn alt referral-copy-btn" id="copyReferralCode">Copy</button></div><div class="referral-stats"><div><strong>'+ (summary.invited??'—') +'</strong><small>Friends invited</small></div><div><strong>'+ (summary.earned==null?'—':summary.earned+' XP') +'</strong><small>Earned from referrals</small></div></div><button type="button" class="btn alt" id="copyReferral">Copy invite link</button><p class="referral-feedback" id="referralCopyStatus" role="status" hidden></p><div id="referralApplyArea"></div>';
+  panel.innerHTML='<div class="referral-code-row"><div class="referral-code-label"><small>Your referral code</small><strong>'+own+'</strong></div><button type="button" class="btn alt referral-copy-btn" id="copyReferralCode">Copy</button></div><div class="referral-stats"><div><strong>'+ (summary.invited??'—') +'</strong><small>Successful referrals</small></div><div><strong>'+ (summary.earned==null?'—':summary.earned+' XP') +'</strong><small>Earned from referrals</small></div></div><div class="referral-v2-actions"><button type="button" class="btn alt" id="copyReferral">Copy link</button><button type="button" class="btn" id="shareReferral">Share invite</button></div><p class="referral-feedback" id="referralCopyStatus" role="status" hidden></p><div id="referralApplyArea"></div>';
   const find=id=>panel.querySelector('#'+id),area=find('referralApplyArea');
   function message(el,content,bad=false){el.hidden=false;el.className='referral-feedback '+(bad?'error':'success');el.textContent=content}
   async function copy(value,success){try{await clipboard.writeText(value);if(active())message(find('referralCopyStatus'),success)}catch(_){if(active())message(find('referralCopyStatus'),'Could not copy automatically. You can share your referral code manually.',true)}}
   find('copyReferralCode').onclick=()=>void copy(own,'Referral code copied.');
   find('copyReferral').onclick=()=>void copy(inviteUrl(href,own),'Invite link copied.');
+  const shareButton=find('shareReferral');if(shareButton)shareButton.onclick=async()=>{const url=inviteUrl(href,own);if(typeof share!=='function'){await copy(url,'Invite link copied.');return}try{await share({title:'Join me on BizHunt',text:'Discover local favorites with BizHunt.',url})}catch(error){if(error?.name!=='AbortError')await copy(url,'Invite link copied.')}};
   function applied(){forget();area.innerHTML='<p class="referral-feedback success" role="status">✓ Referral code applied successfully.</p>'}
   if(summary.applied){applied();return}
   area.innerHTML='<details class="referral-more"><summary aria-label="Enter a friend’s referral code" title="Enter a friend’s referral code"></summary><form id="applyReferral"><label class="field">Have a friend’s code?<input name="code" placeholder="BH..." required maxlength="14" autocapitalize="characters" spellcheck="false"></label><button type="submit" class="btn alt">Apply referral code</button><p class="referral-feedback" id="referralApplyStatus" role="status" hidden></p></form><p class="muted">Only accounts created within the past 7 days can apply a code, once per account.</p><button class="referral-dismiss" type="button" id="dismissReferral" hidden>Remove prefilled code</button></details>';
