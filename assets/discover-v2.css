@@ -57,3 +57,28 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-r
 html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .sort-dropdown>summary:after{border-right-color:#c7d2fe!important;border-bottom-color:#c7d2fe!important}
 #discoverViewDock .discover-view-switch{border-radius:14px!important;box-shadow:0 4px 12px #09163d16}
 #discoverBackToTop{bottom:calc(var(--bizhunt-nav-height,76px) + 73px)!important}
+
+/* Compact matching Filter/Sort chevrons and anchored dropdowns. */
+#view .discover-toolbar-row .filterbar .more-filters>summary:after,
+#view .discover-toolbar-row .filterbar .sort-dropdown>summary:after{
+ width:6px!important;height:6px!important;flex:0 0 6px!important;border-right-width:1.8px!important;border-bottom-width:1.8px!important;
+}
+#view .discover-toolbar-row>.filterbar{position:relative!important;overflow:visible!important}
+#view .discover-toolbar-row .filterbar .more-filters{position:static!important;overflow:visible!important}
+#view .discover-toolbar-row .filterbar .more-filters-body{
+ position:absolute!important;top:calc(100% + 7px)!important;left:auto!important;right:4px!important;
+ width:min(252px,calc(100vw - 48px))!important;max-width:calc(100vw - 48px)!important;
+ padding:6px!important;border:1px solid #dce5f5!important;border-radius:16px!important;background:#fff!important;
+ box-shadow:0 10px 26px rgba(30,48,96,.13)!important;z-index:1200!important;
+}
+#view .discover-toolbar-row .filterbar .more-filters-body .service-filter{padding:0!important;border:0!important}
+#view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label{
+ padding:10px 12px!important;border-radius:9px!important;margin:0!important;color:#26385d!important;font-size:13px!important;font-weight:500!important;
+}
+#view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:focus-within,
+#view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:hover{background:#edf2ff}
+#view .discover-toolbar-row .filterbar .more-filters-body #nearbyStatus{padding:0 12px 5px}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body{background:#1e293b!important;border-color:#334155!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label{color:#a5b4fc!important}
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:focus-within,
+html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-row .filterbar .more-filters-body .service-filter>label:hover{background:#273449}
