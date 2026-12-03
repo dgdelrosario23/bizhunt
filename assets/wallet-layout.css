@@ -138,3 +138,35 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .wallet-v2-card .st
 .wallet-real-id .community-id-qr:not([hidden]){background:#fff!important;color:#24345e!important;margin:0 13px 13px;padding:12px;border-radius:12px}
 .wallet-real-id .community-id-qr p{color:#52617e!important}
 @media(max-width:360px){.wallet-real-id .wallet-id-face{padding:13px}.wallet-real-id .wallet-id-photo{width:65px;height:83px;flex-basis:65px}.wallet-real-id .wallet-id-identity{gap:10px}.wallet-real-id .wallet-id-name{font-size:15px}}
+
+/* Voucher utility actions share a compact footer. */
+#view .wallet-voucher-footer{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-top:8px}
+#view .wallet-voucher-footer .wallet-voucher-terms{flex:1;min-width:0;margin:0}
+#view .wallet-voucher-footer .wallet-voucher-terms>summary{min-height:32px;padding:8px 0}
+#view .wallet-voucher-footer .wallet-voucher-unsave{margin-left:auto;flex:none;min-height:32px;padding:8px 0;border:0;background:transparent;color:var(--wallet-muted);font-size:12px;font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#view .wallet-voucher-footer:empty{display:none}
+#view .wallet-voucher-footer .wallet-voucher-unsave:disabled{opacity:.5}
+/* Community QR verification modal: dedicated white scan surface, expiry clock. */
+.wallet-id-qr-dialog{width:min( calc(100% - 32px), 380px);max-height:calc(100dvh - 32px);padding:0;border:1px solid #dfe7f4;border-radius:22px;background:#fff;color:#24345e;box-shadow:0 20px 68px #09163d55;overflow:auto}
+.wallet-id-qr-dialog::backdrop{background:rgba(9,22,61,.62);backdrop-filter:blur(3px)}
+.wallet-id-qr-content{position:relative;text-align:center;padding:23px 18px 18px}
+.wallet-id-qr-close{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:#eaf0fb;color:#273880;font-size:25px;line-height:1;cursor:pointer}
+.wallet-id-qr-content h3{font-size:21px;margin:5px 34px 4px}
+.wallet-id-qr-group{margin:0 0 15px;color:#64718d;font-size:13px;overflow-wrap:anywhere}
+.wallet-id-qr-image{display:grid;place-items:center;width:min(100%,245px);aspect-ratio:1;padding:15px;margin:auto;background:white!important;border:1px solid #dfe7f4;border-radius:16px;overflow:hidden;color:#24345e}
+.wallet-id-qr-image canvas,.wallet-id-qr-image img{max-width:100%;height:auto!important}
+.wallet-id-qr-status{font-size:14px;font-weight:750;margin:12px 0 8px}
+.wallet-id-qr-timer{font-size:13px;color:#52617e;margin:0 0 10px}
+.wallet-id-qr-time{font-variant-numeric:tabular-nums}
+#communityIdQrTime{font-variant-numeric:tabular-nums;color:#0839c9}
+.wallet-id-qr-track{height:6px;background:#eaf0fb;border-radius:99px;overflow:hidden;margin:8px auto 0;max-width:245px}
+.wallet-id-qr-track span{display:block;width:100%;height:100%;background:#0839c9;border-radius:99px;transition:width .25s linear}
+.wallet-id-qr-refresh{min-height:44px;margin:6px 0;border-radius:12px}
+.wallet-id-qr-timer[hidden],.wallet-id-qr-refresh[hidden]{display:none!important}
+.wallet-id-qr-note{color:#64718d;font-size:12px;line-height:1.4;margin:10px 0 0}
+html[data-bh-theme="dark"] .wallet-id-qr-dialog{background:#1e293b;color:#f1f5f9;border-color:#334155}
+html[data-bh-theme="dark"] .wallet-id-qr-close{background:#273449;color:#dbeafe}
+html[data-bh-theme="dark"] .wallet-id-qr-group,html[data-bh-theme="dark"] .wallet-id-qr-timer,html[data-bh-theme="dark"] .wallet-id-qr-note{color:#a4b9dd}
+html[data-bh-theme="dark"] #communityIdQrTime{color:#93c5fd}
+html[data-bh-theme="dark"] .wallet-id-qr-track{background:#334155}
+@media(prefers-reduced-motion:reduce){.wallet-id-qr-track span{transition:none}}
