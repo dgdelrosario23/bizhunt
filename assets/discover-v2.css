@@ -91,3 +91,9 @@ html[data-bh-theme="dark"][data-bh-surface="customer"] #view .discover-toolbar-r
  #view .discover-result-card .compact-shop-hours:has(.compact-hours-until) .compact-hours-range{display:none}
  #view .discover-result-card .compact-shop-hours:has(.compact-hours-until) .compact-hours-until{display:inline}
 }
+
+/* Keep browsing locations to one line; full street address remains on the profile. */
+#view .discover-short-address{display:block!important;min-width:0;max-width:100%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important}
+#view .discover-gallery-business>span:first-child{min-width:0;flex:1}
+#view .compact-shop-info .discover-short-address{font-size:12px}
+@media(max-width:380px){#view .compact-shop-info .discover-short-address{font-size:11px}}
