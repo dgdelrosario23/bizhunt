@@ -4,7 +4,22 @@ window.BizHuntMerchantUI=(()=>{
  function icon(key){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[key]||paths.business)+'</svg>'}
  function initials(name){return String(name||'Business').trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('').toUpperCase()||'B'}
  function within(items,days,now=new Date()){const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-(days-1));return items.filter(x=>{const t=Date.parse(x.created_at);return Number.isFinite(t)&&t>=start.getTime()&&t<=now.getTime()})}
- function loyaltyCount(shown,total){return shown+' of '+total+' loyalty campaign'+(total===1?'':'s')+' shown'}
+ function loyaltyLoadedMetrics(stamps,redemptions){
+   const byCampaign=new Map();
+   function get(id){let m=byCampaign.get(id);if(!m){m={counts:new Map(),total_stamp_events:0,total_reward_redemptions:0};byCampaign.set(id,m);}return m;}
+   for(const row of stamps){if(!row.campaign_id)continue;const m=get(row.campaign_id);m.total_stamp_events++;if(row.customer_id)m.counts.set(row.customer_id,(m.counts.get(row.customer_id)||0)+1);}
+   for(const row of redemptions){if(row.campaign_id)get(row.campaign_id).total_reward_redemptions++;}
+   return new Map([...byCampaign].map(([id,{counts,...totals}])=>[id,{...totals,customers_with_stamps:counts.size,customers_with_multiple_stamps:[...counts.values()].filter(n=>n>=2).length}]));
+ }
+ const loyaltyRoots=new WeakSet();
+ function bindLoyaltyMenus(root){
+   if(!root||loyaltyRoots.has(root))return;
+   loyaltyRoots.add(root);
+   const otherMenus=target=>root.querySelectorAll('.mh-loyalty-menu[open]').forEach(menu=>{if(!menu.contains(target))menu.open=false;});
+   document.addEventListener('click',e=>otherMenus(e.target));
+   root.addEventListener('focusin',e=>otherMenus(e.target));
+   root.addEventListener('keydown',e=>{const menu=e.target.closest('.mh-loyalty-menu[open]');if(e.key==='Escape'&&menu){e.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});
+ }
  function bindLoyaltySearch(toggle,panel,input,onClose){
    function setOpen(open){
      panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Close loyalty search':'Search loyalty campaigns';toggle.setAttribute('aria-label',toggle.title);
@@ -14,5 +29,5 @@ window.BizHuntMerchantUI=(()=>{
    toggle.addEventListener('click',()=>setOpen(panel.hidden));
    input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);}});
  }
- return {icon,initials,within,loyaltyCount,bindLoyaltySearch};
+ return {icon,initials,within,loyaltyLoadedMetrics,bindLoyaltyMenus,bindLoyaltySearch};
 })();

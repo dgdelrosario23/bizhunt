@@ -69,3 +69,32 @@ details.bh-store-section summary{cursor:pointer;font-weight:750;padding:8px 0;li
 .mh-loyalty-results-row .mh-loyalty-create{flex:none;width:auto;white-space:nowrap}
 .mh-loyalty-results-row .mh-loyalty-clear{margin-top:6px}
 .mh-overview-controls,.bh-scanner-heading{justify-content:flex-end}
+
+/* Full-width, reward-first Loyalty cards: shared owner and staff presentation. */
+.mh-loyalty-toolbar .bh-campaign-filters{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mh-loyalty-toolbar .bh-campaign-filters button{justify-content:center;min-width:0;padding-inline:3px}
+.mh-loyalty-results-row{min-width:0}
+.mh-loyalty-results-row .mh-loyalty-create{margin-inline-start:auto}
+.mh-loyalty-results-row:not(:has(button:not([hidden]))){display:none}
+.mh-loyalty-card.bh-campaign-v2{position:relative;width:100%;min-width:0;box-sizing:border-box;border-top:4px solid var(--mh-campaign-accent,#7042dc);padding:14px;background:var(--mh-surface);color:var(--mh-ink)}
+.mh-loyalty-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mh-loyalty-card-title{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:6px 9px;min-width:0;padding-top:4px}
+.mh-loyalty-card-title h3{margin:0;color:inherit;font-size:17px;overflow-wrap:anywhere}
+.mh-loyalty-card-title .pill{white-space:nowrap}
+.mh-loyalty-reward{padding:10px 11px;margin:10px 0;border-radius:12px;background:var(--mh-active);color:var(--mh-ink);font-size:16px;font-weight:750;overflow-wrap:anywhere}
+.mh-loyalty-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px;border-top:1px solid var(--mh-line)}
+.mh-loyalty-stats div{display:grid;gap:2px}
+.mh-loyalty-stats strong{font-size:17px;font-variant-numeric:tabular-nums}
+.mh-loyalty-stats span{font-size:11px}
+.mh-loyalty-scope{margin-block:8px 0}
+.mh-loyalty-card-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.mh-loyalty-menu{position:relative;flex:none}
+.mh-loyalty-menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--mh-line);background:var(--mh-surface);color:var(--mh-ink);cursor:pointer;font-size:21px;font-weight:750}
+.mh-loyalty-menu summary::-webkit-details-marker{display:none}
+.mh-loyalty-menu[open] summary{background:var(--mh-active)}
+.mh-loyalty-menu-panel{position:absolute;z-index:20;inset-inline-end:0;top:calc(100% + 4px);display:grid;min-width:148px;padding:4px;border:1px solid var(--mh-line);border-radius:12px;background:var(--mh-surface);box-shadow:var(--mh-shadow)}
+.mh-loyalty-menu:not([open]) .mh-loyalty-menu-panel,.mh-loyalty-card [hidden]{display:none!important}
+.mh-loyalty-menu-panel button{display:block;min-height:40px;border:0;border-radius:8px;padding:8px 10px;background:transparent;color:var(--mh-ink);text-align:start;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.mh-loyalty-menu-panel button:is(:hover,:focus-visible){background:var(--mh-active);color:var(--mh-active-label)}
+.mh-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:360px){.mh-loyalty-toolbar .bh-campaign-filters button{font-size:11px;gap:2px}.mh-filter-count{padding-inline:3px}}
