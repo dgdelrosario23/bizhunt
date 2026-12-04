@@ -21,13 +21,23 @@ window.BizHuntMerchantUI=(()=>{
    root.addEventListener('keydown',e=>{const menu=e.target.closest('.mh-loyalty-menu[open]');if(e.key==='Escape'&&menu){e.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});
  }
  function bindLoyaltySearch(toggle,panel,input,onClose){
+   const group=toggle.closest('.mh-loyalty-search-group');
    function setOpen(open){
-     panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Close loyalty search':'Search loyalty campaigns';toggle.setAttribute('aria-label',toggle.title);
+     group.toggleAttribute('data-search-open',open);panel.inert=!open;
+     toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Close loyalty search':'Search loyalty campaigns';toggle.setAttribute('aria-label',toggle.title);
      if(open)input.focus();
      else{input.value='';onClose();toggle.focus();}
    }
-   toggle.addEventListener('click',()=>setOpen(panel.hidden));
-   input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);}});
+   toggle.addEventListener('click',()=>setOpen(!group.hasAttribute('data-search-open')));
+   group.addEventListener('keydown',e=>{if(e.key==='Escape'&&group.hasAttribute('data-search-open')){e.preventDefault();setOpen(false);}});
  }
- return {icon,initials,within,loyaltyLoadedMetrics,bindLoyaltyMenus,bindLoyaltySearch};
+ function bindLoyaltyCreate(trigger,dialog,x,isBusy,onOpen){
+   function close(){if(!isBusy()&&dialog.open)dialog.close();}
+   trigger.addEventListener('click',()=>{if(dialog.open)return;onOpen();dialog.showModal();dialog.querySelector('input[name="name"],input:not([type="hidden"])')?.focus();});
+   x.addEventListener('click',close);
+   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+   dialog.addEventListener('close',()=>{if(trigger.isConnected)trigger.focus();});
+   return close;
+ }
+ return {icon,initials,within,loyaltyLoadedMetrics,bindLoyaltyMenus,bindLoyaltySearch,bindLoyaltyCreate};
 })();

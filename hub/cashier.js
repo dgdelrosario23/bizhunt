@@ -49,8 +49,10 @@
   async function managerAnalytics(){const s=card('Manager analytics');s.append(el('p','Loading additional business metrics…','muted'));try{const values=check(await db.rpc('manager_business_analytics',{p_business:business}));if(!s.isConnected||current!=='overview'||!isManager())return;s.replaceChildren(el('h3','Manager analytics'));metrics(s,values,[['customers','Unique loyalty customers','👥'],['repeat_stamp_customers','Customers with multiple stamps','↻'],['promo_vouchers','Promo vouchers saved','🎟️'],['reviews','Reviews','💬'],['average_rating','Average rating','★']]);s.append(el('p','All-time aggregate figures. Multiple stamps do not necessarily mean separate visits.','muted'));}catch{if(s.isConnected)s.replaceChildren(el('h3','Manager analytics'),el('p','Additional analytics unavailable.','muted'));}}
   async function managerAction(action,target,payload,button){
     if(!isManager()||busy)return;busy=true;button.disabled=true;
-    try{check(await db.rpc('manager_business_action',{p_business:business,p_action:action,p_target:target,p_data:payload}));await refresh();render();status('Changes saved.');}
-    catch(e){status(e.message||'Unable to save changes.');}finally{busy=false;button.disabled=false;}
+    const dialog=button.closest('.mh-loyalty-dialog'), error=dialog?.querySelector('.mh-loyalty-form-error');let saved=false;
+    if(error){error.hidden=true;error.textContent='';}
+    try{check(await db.rpc('manager_business_action',{p_business:business,p_action:action,p_target:target,p_data:payload}));saved=true;dialog?.close();await refresh();render();status('Changes saved.');}
+    catch(e){const message=saved?'Changes saved, but the dashboard could not refresh. Reload to see the update.':e.message||'Unable to save changes.';if(error&&dialog.open){error.textContent=message;error.hidden=false;}else status(message);}finally{busy=false;button.disabled=false;}
   }
   function managerForm(host,title,action,target,fields,build){
     const details=el('details',null,'manager-form'),summary=el('summary',title),form=el('form'),inputs={};details.append(summary,form);
@@ -88,13 +90,16 @@
     const toolbar=el('div',null,'mh-loyalty-toolbar'), filters=el('div',null,'bh-campaign-filters');
     filters.setAttribute('role','group');filters.setAttribute('aria-label','Filter loyalty campaigns');
     const searchButton=el('button',null,'mh-loyalty-search-button');searchButton.type='button';searchButton.title='Search loyalty campaigns';searchButton.setAttribute('aria-label',searchButton.title);searchButton.setAttribute('aria-expanded','false');searchButton.setAttribute('aria-controls','staffLoyaltySearchPanel');searchButton.innerHTML=BizHuntMerchantUI.icon('search');
-    toolbar.append(searchButton);const filterRow=el('div',null,'mh-loyalty-filter-row');filterRow.append(filters);
-    const searchPanel=el('div',null,'mh-loyalty-search-panel'), search=el('input');searchPanel.id='staffLoyaltySearchPanel';searchPanel.hidden=true;search.type='search';search.placeholder='Search campaign or reward';search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);searchPanel.append(search);
-    const clear=el('button','Clear filters','alt mh-loyalty-clear');clear.type='button';clear.hidden=true;host.append(toolbar,filterRow,searchPanel,clear);
+    const searchGroup=el('div',null,'mh-loyalty-search-group');toolbar.append(searchGroup);const filterRow=el('div',null,'mh-loyalty-filter-row');filterRow.append(filters);
+    const searchPanel=el('div',null,'mh-loyalty-search-panel'), search=el('input');searchPanel.id='staffLoyaltySearchPanel';searchPanel.inert=true;search.type='search';search.placeholder='Search campaign or reward';search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);searchPanel.append(search);searchGroup.append(searchPanel,searchButton);
+    const clear=el('button','Clear filters','alt mh-loyalty-clear');clear.type='button';clear.hidden=true;host.append(toolbar,filterRow,clear);
     if(isManager()){
-      const create=el('button','+ Create','alt mh-loyalty-create'), panel=el('div',null,'mh-loyalty-create-panel');
-      panel.id='staffLoyaltyCreatePanel';panel.hidden=true;create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-expanded','false');toolbar.append(create);campaignEditor(panel,null);panel.querySelector('details').open=true;host.append(panel);
-      create.onclick=()=>{panel.hidden=!panel.hidden;create.textContent=panel.hidden?'+ Create':'Close';create.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('input').focus();};
+      const create=el('button','+ Create','alt mh-loyalty-create'), panel=el('dialog',null,'mh-loyalty-dialog');
+      const head=el('div',null,'mh-loyalty-dialog-head'), title=el('h3','Create loyalty campaign'), x=el('button','×','mh-loyalty-dialog-close'), error=el('p',null,'mh-loyalty-form-error');
+      title.id='staffLoyaltyCreateTitle';x.type='button';x.setAttribute('aria-label','Close create campaign');head.append(title,x);error.setAttribute('role','alert');error.hidden=true;
+      panel.id='staffLoyaltyCreatePanel';panel.setAttribute('aria-labelledby',title.id);panel.append(head,error);create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-haspopup','dialog');toolbar.append(create);
+      campaignEditor(panel,null);const editor=panel.querySelector('details');editor.open=true;editor.querySelector('summary').hidden=true;host.append(panel);
+      BizHuntMerchantUI.bindLoyaltyCreate(create,panel,x,()=>busy,()=>{error.hidden=true;error.textContent='';});
     }
     const empty=el('p',campaigns.length?'No loyalty campaigns match your search or filter.':'No loyalty campaigns yet.','bh-campaign-empty-filter');host.append(empty);
     let filter='all';
