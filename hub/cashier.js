@@ -88,12 +88,12 @@
     const toolbar=el('div',null,'mh-loyalty-toolbar'), filters=el('div',null,'bh-campaign-filters');
     filters.setAttribute('role','group');filters.setAttribute('aria-label','Filter loyalty campaigns');
     const searchButton=el('button',null,'mh-loyalty-search-button');searchButton.type='button';searchButton.title='Search loyalty campaigns';searchButton.setAttribute('aria-label',searchButton.title);searchButton.setAttribute('aria-expanded','false');searchButton.setAttribute('aria-controls','staffLoyaltySearchPanel');searchButton.innerHTML=BizHuntMerchantUI.icon('search');
-    toolbar.append(filters,searchButton);
+    toolbar.append(searchButton);const filterRow=el('div',null,'mh-loyalty-filter-row');filterRow.append(filters);
     const searchPanel=el('div',null,'mh-loyalty-search-panel'), search=el('input');searchPanel.id='staffLoyaltySearchPanel';searchPanel.hidden=true;search.type='search';search.placeholder='Search campaign or reward';search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);searchPanel.append(search);
-    const results=el('div',null,'mh-loyalty-results-row'), clear=el('button','Clear filters','alt mh-loyalty-clear');clear.type='button';clear.hidden=true;results.append(clear);host.append(toolbar,searchPanel,results);
+    const clear=el('button','Clear filters','alt mh-loyalty-clear');clear.type='button';clear.hidden=true;host.append(toolbar,filterRow,searchPanel,clear);
     if(isManager()){
       const create=el('button','+ Create','alt mh-loyalty-create'), panel=el('div',null,'mh-loyalty-create-panel');
-      panel.id='staffLoyaltyCreatePanel';panel.hidden=true;create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-expanded','false');results.append(create);campaignEditor(panel,null);panel.querySelector('details').open=true;host.append(panel);
+      panel.id='staffLoyaltyCreatePanel';panel.hidden=true;create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-expanded','false');toolbar.append(create);campaignEditor(panel,null);panel.querySelector('details').open=true;host.append(panel);
       create.onclick=()=>{panel.hidden=!panel.hidden;create.textContent=panel.hidden?'+ Create':'Close';create.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('input').focus();};
     }
     const empty=el('p',campaigns.length?'No loyalty campaigns match your search or filter.':'No loyalty campaigns yet.','bh-campaign-empty-filter');host.append(empty);
@@ -116,7 +116,7 @@
       let menu;
       if(isManager()){menu=el('details',null,'mh-loyalty-menu');const summary=el('summary','⋯');summary.title='Campaign options';summary.setAttribute('aria-label','Options for '+c.name);menu.append(summary,el('div',null,'mh-loyalty-menu-panel'));head.append(menu);}
       const reward=el('p',null,'mh-loyalty-reward'), arrow=el('span',' → ');arrow.setAttribute('aria-hidden','true');reward.append(String(c.stamp_goal)+' stamps',arrow,el('span',' earns ','mh-sr-only'),c.reward||'Not set');card.append(head,reward);
-      const stats=el('div',null,'mh-loyalty-stats');stats.setAttribute('aria-label','Campaign activity');
+      const stats=el('div',null,'mh-loyalty-stats');stats.setAttribute('role','group');stats.setAttribute('aria-label','Campaign activity');
       for(const [value,label] of [[c.customers_with_stamps,'Customers'],[c.customers_with_multiple_stamps,'Customers with 2+ stamps'],[c.stamps,'Stamps issued'],[c.rewards,'Rewards redeemed']]){
         if(value==null||!Number.isSafeInteger(Number(value))||Number(value)<0)continue;
         const metric=el('div');metric.append(el('strong',Number(value)),el('span',label));stats.append(metric);
