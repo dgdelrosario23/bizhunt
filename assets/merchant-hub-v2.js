@@ -1,8 +1,18 @@
 /* Shared merchant hub presentation. No data access or transaction logic. */
 window.BizHuntMerchantUI=(()=>{
- const paths={overview:'<path d="M3 12h7V3H3zM14 3h7v13h-7zM3 16h7v5H3zM14 20h7v1h-7z"/>',campaigns:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',scanner:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v7h-7m3-4h4"/>',promos:'<path d="M3 5h10l8 8-8 8L3 11z"/><circle cx="7.5" cy="8.5" r="1"/>',business:'<path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v7h14v-7M10 21v-5h4v5"/>'};
+ const paths={search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',overview:'<path d="M3 12h7V3H3zM14 3h7v13h-7zM3 16h7v5H3zM14 20h7v1h-7z"/>',campaigns:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',scanner:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v7h-7m3-4h4"/>',promos:'<path d="M3 5h10l8 8-8 8L3 11z"/><circle cx="7.5" cy="8.5" r="1"/>',business:'<path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v7h14v-7M10 21v-5h4v5"/>'};
  function icon(key){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[key]||paths.business)+'</svg>'}
  function initials(name){return String(name||'Business').trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||'').join('').toUpperCase()||'B'}
  function within(items,days,now=new Date()){const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-(days-1));return items.filter(x=>{const t=Date.parse(x.created_at);return Number.isFinite(t)&&t>=start.getTime()&&t<=now.getTime()})}
- return {icon,initials,within};
+ function loyaltyCount(shown,total){return shown+' of '+total+' loyalty campaign'+(total===1?'':'s')+' shown'}
+ function bindLoyaltySearch(toggle,panel,input,onClose){
+   function setOpen(open){
+     panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Close loyalty search':'Search loyalty campaigns';toggle.setAttribute('aria-label',toggle.title);
+     if(open)input.focus();
+     else{input.value='';onClose();toggle.focus();}
+   }
+   toggle.addEventListener('click',()=>setOpen(panel.hidden));
+   input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);}});
+ }
+ return {icon,initials,within,loyaltyCount,bindLoyaltySearch};
 })();
