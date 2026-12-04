@@ -1,9 +1,9 @@
 /* Merchant Hub 2.0 — shared visual layer for owner, manager and cashier. */
 html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]){
- --mh-header:#0839c9;--mh-header-glass:rgba(8,47,178,.94);--mh-nav:#f7f9ff;--mh-glass:rgba(247,249,255,.68);--mh-edge:rgba(255,255,255,.9);--mh-ink:#24345e;--mh-active:rgba(8,57,201,.12);--mh-surface:#fff;--mh-line:#dfe7f4;--mh-shadow:0 8px 24px #09163d26,inset 0 1px 0 #fff9;
+ --mh-header:#0839c9;--mh-header-glass:rgba(8,47,178,.94);--mh-nav:#f7f9ff;--mh-glass:rgba(247,249,255,.68);--mh-edge:rgba(255,255,255,.9);--mh-ink:#24345e;--mh-active:rgba(8,57,201,.12);--mh-active-label:#0839c9;--mh-surface:#fff;--mh-line:#dfe7f4;--mh-shadow:0 8px 24px #09163d26,inset 0 1px 0 #fff9;
 }
 html[data-bh-theme="dark"]:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]){
- --mh-header:#12285b;--mh-header-glass:rgba(12,27,65,.86);--mh-nav:#1e293b;--mh-glass:rgba(19,30,50,.72);--mh-edge:#b8cdef66;--mh-ink:#dbeafe;--mh-active:rgba(147,197,253,.16);--mh-surface:#1e293b;--mh-line:#334155;--mh-shadow:0 8px 24px #0005,inset 0 1px 0 #dbeafe33;
+ --mh-header:#12285b;--mh-header-glass:rgba(12,27,65,.86);--mh-nav:#1e293b;--mh-glass:rgba(19,30,50,.72);--mh-edge:#b8cdef66;--mh-ink:#dbeafe;--mh-active:rgba(147,197,253,.16);--mh-active-label:#a5b4fc;--mh-surface:#1e293b;--mh-line:#334155;--mh-shadow:0 8px 24px #0005,inset 0 1px 0 #dbeafe33;
 }
 html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) .hero{
  background:var(--mh-header)!important;border-radius:0 0 18px 18px!important;border:1px solid #ffffff29!important;border-top:0!important;box-shadow:0 3px 14px #09163d20!important;color:white!important;
@@ -13,8 +13,10 @@ html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) nav#nav{
  width:calc(100% - 16px)!important;max-width:504px!important;padding:6px 5px!important;border:1px solid var(--mh-edge)!important;border-radius:24px!important;background:var(--mh-nav)!important;box-shadow:var(--mh-shadow)!important;
 }
 html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button{background:transparent!important;color:var(--mh-ink)!important;min-width:0;display:grid;justify-items:center;grid-template-rows:44px 16px!important;gap:3px;padding:5px 2px!important;border-radius:17px!important;font-size:11px!important;line-height:1.2}
-html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[aria-current="page"]{background:var(--mh-active)!important;font-weight:750}
-html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button>span:first-child{display:grid;place-items:center;width:44px;height:44px;background:transparent;color:inherit}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button>span:first-child{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;color:inherit}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[aria-current="page"]:not([data-tab="scanner"])>span:first-child{width:50px;height:32px;align-self:center;background:var(--mh-active);border-radius:999px}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button>span:last-child{white-space:nowrap}
+html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[aria-current="page"]>span:last-child{background:transparent!important;color:var(--mh-active-label)!important;font-weight:750}
 html:is([data-bh-surface="merchant"],[data-bh-surface="cashier"]) #nav button[data-tab="scanner"]>span:first-child{background:#0839c9!important;color:white!important;border-radius:50%!important}
 html[data-bh-surface="merchant"] .app,html[data-bh-surface="cashier"] main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
 @supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){
