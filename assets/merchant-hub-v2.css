@@ -104,3 +104,39 @@ html[data-bh-theme="dark"] .mh-loyalty-form-error{color:#fda4af}
 .mh-loyalty-menu-panel button:is(:hover,:focus-visible){background:var(--mh-active);color:var(--mh-active-label)}
 .mh-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:360px){.mh-loyalty-filter-row .bh-campaign-filters button{font-size:11px;gap:2px}.mh-filter-count{padding-inline:3px}}
+
+/* Loyalty setup and soft campaign-color options. */
+.mh-loyalty-dialog-wizard[open]{display:flex;flex-direction:column;overflow:hidden}
+.mh-loyalty-dialog-wizard .mh-loyalty-dialog-head{flex:none;margin-bottom:5px}
+.mh-loyalty-wizard{display:flex;flex-direction:column;min-height:0}
+.mh-loyalty-wizard-body{overflow-y:auto;min-height:0;padding:2px 3px 12px;overscroll-behavior:contain}
+.mh-loyalty-wizard-actions{display:flex;gap:8px;flex:none;padding-top:10px;border-top:1px solid var(--mh-line)}
+.mh-loyalty-wizard-actions .btn:not(.alt){flex:1;min-height:44px}
+.mh-loyalty-progress{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 8px;font-size:12px;font-weight:700}
+.mh-loyalty-progress-bars{display:flex;gap:4px}
+.mh-loyalty-progress-bars i{width:16px;height:4px;border-radius:4px;background:var(--mh-line)}
+.mh-loyalty-progress-bars i:first-child,.mh-loyalty-wizard[data-step="review"] .mh-loyalty-progress-bars i:last-child{background:var(--mh-active-label)}
+.mh-loyalty-goals{margin:10px 0;padding:0;border:0;min-width:0}
+.mh-loyalty-goals legend,.mh-loyalty-color-field strong{font-size:13px;font-weight:750}
+.mh-loyalty-goals>div,.mh-loyalty-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.mh-loyalty-goals label{position:relative;display:block;cursor:pointer;margin:0;padding:0}
+.mh-loyalty-goals input,.mh-loyalty-notify input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;margin:0!important}
+.mh-loyalty-goals span{display:grid;place-items:center;min-height:40px;border:1px solid var(--mh-line);border-radius:10px;background:var(--mh-nav);color:var(--mh-ink);font-weight:700}
+.mh-loyalty-goals input:checked+span{border-color:var(--mh-active-label);background:var(--mh-active);color:var(--mh-active-label)}
+.mh-loyalty-goals input:focus-visible+span,.mh-loyalty-swatch:focus-visible{outline:2px solid var(--mh-active-label);outline-offset:2px}
+.mh-loyalty-palette .mh-loyalty-swatch{height:38px;padding:0;border:1px solid #17233d30;border-radius:9px;background:var(--mh-swatch);color:#17233d;cursor:pointer}
+.mh-loyalty-swatch:not([aria-pressed="true"]) span{visibility:hidden}
+.mh-loyalty-palette .mh-loyalty-swatch[aria-pressed="true"]{outline:1px solid var(--mh-active-label);outline-offset:1px}
+.mh-loyalty-legacy{margin:6px 0 0;font-size:11px}
+.mh-loyalty-wallet-preview{display:grid;gap:5px;margin-top:12px}
+.mh-loyalty-wallet-preview small{font-size:11px;font-weight:700}
+#campaignPreviewCard{display:grid;gap:4px;min-width:0;padding:11px 12px;border-radius:12px;overflow-wrap:anywhere;background:#B9DDFC;color:#17233d}
+#campaignPreviewName{font-size:13px;color:inherit}
+#campaignPreviewReward{font-size:15px;font-weight:800;color:inherit}
+.mh-loyalty-notify{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:10px;padding:0 6px 0 0;font-weight:700;cursor:pointer}
+.mh-loyalty-notify::after{content:"";width:40px;height:24px;border-radius:20px;background:var(--mh-line);box-shadow:inset 0 0 0 1px #71809a}
+.mh-loyalty-notify::before{content:"";position:absolute;right:26px;width:16px;height:16px;border-radius:50%;background:#fff;z-index:1;box-shadow:0 0 0 1px #0002}
+.mh-loyalty-notify:has(input:checked)::after{background:#0839c9}
+.mh-loyalty-notify:has(input:checked)::before{right:10px}
+.mh-loyalty-notify:has(input:focus-visible){outline:2px solid var(--mh-active-label);outline-offset:2px;border-radius:6px}
+.mh-loyalty-publish-note{margin:7px 0 0;font-size:12px}

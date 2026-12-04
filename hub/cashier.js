@@ -56,13 +56,13 @@
   }
   function managerForm(host,title,action,target,fields,build){
     const details=el('details',null,'manager-form'),summary=el('summary',title),form=el('form'),inputs={};details.append(summary,form);
-    for(const f of fields){const label=el('label',f.label),input=el(f.options?'select':f.type==='textarea'?'textarea':'input');if(f.options){for(const [value,name] of f.options)input.append(new Option(name,value));}else if(f.type!=='textarea')input.type=f.type||'text';input.value=f.value??'';if(f.required)input.required=true;if(f.maxLength)input.maxLength=f.maxLength;if(f.min!=null)input.min=f.min;if(f.max!=null)input.max=f.max;label.append(input);form.append(label);inputs[f.key]=input;}
+    for(const f of fields){if(f.type==='loyalty-color'){const field=el('div',null,'mh-loyalty-color-field'),input=el('input');input.type='hidden';input.value=f.value;const choices=el('div');choices.innerHTML=BizHuntMerchantUI.loyaltyPaletteUI(input.value);field.append(el('strong',f.label),input,choices);form.append(field);inputs[f.key]=input;BizHuntMerchantUI.bindLoyaltyPalette(field,input);continue;}const label=el('label',f.label),input=el(f.options?'select':f.type==='textarea'?'textarea':'input');if(f.options){for(const [value,name] of f.options)input.append(new Option(name,value));}else if(f.type!=='textarea')input.type=f.type||'text';input.value=f.value??'';if(f.required)input.required=true;if(f.maxLength)input.maxLength=f.maxLength;if(f.min!=null)input.min=f.min;if(f.max!=null)input.max=f.max;label.append(input);form.append(label);inputs[f.key]=input;}
     const button=el('button','Save changes');button.type='submit';form.append(button);form.onsubmit=e=>{e.preventDefault();try{const payload=build(inputs);void managerAction(action,target,payload,button);}catch(error){status(error.message);}};host.append(details);return details;
   }
   const fieldsValue=inputs=>Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value]));
   function toggleManager(host,label,action,id,active){const button=el('button',label,'alt manager-action');button.type='button';button.onclick=()=>{if(window.confirm(label+'?'))void managerAction(action,id,{active},button);};host.append(button);}
   function campaignEditor(host,c,menu){
-    const fields=[{key:'name',label:'Campaign name',required:true,maxLength:100,value:c?.name},{key:'card_color',label:'Card color',type:'color',value:c?.card_color||'#7042dc'}];
+    const fields=[{key:'name',label:'Campaign name',required:true,maxLength:100,value:c?.name},{key:'card_color',label:'Card color',type:'loyalty-color',value:c?(c.card_color||'#7042dc'):BizHuntMerchantUI.loyaltyDefaultColor}];
     if(!c)fields.push({key:'reward',label:'Reward',required:true,maxLength:200},{key:'stamp_goal',label:'Stamp goal',type:'number',required:true,min:2,max:20,value:5});
     const editor=managerForm(host,c?'Edit appearance':'Create loyalty campaign',c?'campaign_appearance':'campaign_create',c?.id||null,fields,inputs=>{const v=fieldsValue(inputs);if(!c)v.stamp_goal=Number(v.stamp_goal);return v;});
     if(c&&menu){
