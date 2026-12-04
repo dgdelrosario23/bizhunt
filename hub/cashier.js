@@ -3,7 +3,7 @@
   'use strict';
   const $=id=>document.getElementById(id), db=window.supabase?.createClient('https://cjvcqdlwadmuktxtdxcz.supabase.co','sb_publishable_V1lSJqiAyQtSgo0T3gY1Cg_tU4xYCsx');
   const business=new URLSearchParams(location.search).get('business');
-  const tabs=[['overview','Overview','📊'],['campaigns','Campaign','🎯'],['scanner','Scanner','▦'],['promos','Promos','🎟️'],['business','Business','🏪']];
+  const tabs=[['overview','Overview','📊'],['campaigns','Loyalty','🎯'],['scanner','Scanner','▦'],['promos','Promos','🎟️'],['business','Business','🏪']];
   let current='scanner', data, user, stream, generation=0, busy=false, role='cashier',brand=null,brandLoaded=false;
   const isManager=()=>role==='manager';
   const status=t=>{$('status').textContent=t;};
@@ -30,7 +30,7 @@
   function metrics(host,values,fields){const grid=el('div',null,'cashier-metrics');for(const [key,label,icon] of fields){const cell=el('div',null,'cashier-stat');cell.append(el('span',icon,'cashier-stat-icon'),el('strong',values?.[key]??'—'),el('small',label));grid.append(cell);}host.append(grid);}
   const activityFields=[['stamps','Stamps issued','⭐'],['rewards','Rewards redeemed','🎁'],['promos','Promos redeemed','🎟️']];
   function overview(){
-    const heading=el('div',null,'cashier-overview-head'),copy=el('div');copy.append(el('h2','Overview','heading'));const reload=el('button','↻','cashier-refresh');reload.type='button';reload.title='Refresh overview';reload.setAttribute('aria-label','Refresh overview');heading.append(copy,reload);$('content').append(heading);
+    const heading=el('div',null,'cashier-overview-head mh-overview-controls');const reload=el('button','↻','cashier-refresh');reload.type='button';reload.title='Refresh overview';reload.setAttribute('aria-label','Refresh overview');heading.append(reload);$('content').append(heading);
     const live=el('div');$('content').append(live);const totals=card('All-time business totals');metrics(totals,data.overview,[['stamps','Stamps issued','⭐'],['rewards','Rewards redeemed','🎁'],['promo_redemptions','Promos redeemed','🎟️']]);
     let request=0;
     async function loadStats(){const run=++request;reload.disabled=true;live.replaceChildren(el('p','Loading today’s activity…','muted'));try{const s=check(await db.rpc('cashier_overview_stats',{p_business:business}));if(!s?.today||!s?.week||!Array.isArray(s.days))throw Error('Daily statistics unavailable');if(!live.isConnected||current!=='overview'||run!==request)return;live.replaceChildren();
@@ -75,14 +75,36 @@
     const button=el('button','Save hours');button.type='submit';form.append(button);form.onsubmit=e=>{e.preventDefault();const weekly_hours=Object.fromEntries(Object.entries(inputs).map(([day,v])=>[day,v.closed.checked?{closed:true}:{closed:false,open:v.open.value,close:v.close.value}]));void managerAction('business_hours',null,{weekly_hours},button);};host.append(details);
   }
   function campaignView(){
-    heading('BUILD CUSTOMER LOYALTY','Loyalty campaigns 🎯');
-    const summary=card('Campaigns at a glance');metrics(summary,{active:data.campaigns.filter(c=>c.active).length,total:data.campaigns.length},[['active','Active campaigns','🎯'],['total','Total campaigns','⭐']]);
-    if(isManager())campaignEditor(card('Manage campaigns'),null);if(!data.campaigns.length){card('No loyalty campaigns yet').append(el('p','Campaigns created by the business owner will appear here.','muted'));return;}
-    for(const c of data.campaigns){const s=el('section',null,'bh-campaign-v2'),top=el('div',null,'bh-campaign-v2-top'),icon=el('div','★','bh-campaign-v2-icon'),name=el('div',null,'bh-campaign-v2-name');if(/^#[0-9a-f]{6}$/i.test(c.card_color||''))icon.style.background=c.card_color;name.append(el('strong',c.name),el('small','Loyalty stamp card'));top.append(icon,name,badge(c.active?'● Active':'Ⅱ Paused',c.active));const reward=el('div',null,'bh-campaign-v2-reward');reward.append(el('small','REWARD'),el('strong','🎁 '+(c.reward||'Not set')));s.append(top,reward);staffCover(s);readRow(s,'Stamp goal',c.stamp_goal+' stamps');if(c.stamps!=null&&c.rewards!=null)metrics(s,c,[['stamps','Stamps issued','⭐'],['rewards','Rewards redeemed','🎁']]);if(isManager())campaignEditor(s,c);$('content').append(s);}
+    const host=$('content'), campaigns=data.campaigns, cards=[];
+    const toolbar=el('div',null,'mh-loyalty-toolbar'), filters=el('div',null,'bh-campaign-filters');
+    filters.setAttribute('role','group');filters.setAttribute('aria-label','Filter loyalty campaigns');
+    const searchButton=el('button',null,'mh-loyalty-search-button');searchButton.type='button';searchButton.title='Search loyalty campaigns';searchButton.setAttribute('aria-label',searchButton.title);searchButton.setAttribute('aria-expanded','false');searchButton.setAttribute('aria-controls','staffLoyaltySearchPanel');searchButton.innerHTML=BizHuntMerchantUI.icon('search');
+    toolbar.append(filters,searchButton);
+    const searchPanel=el('div',null,'mh-loyalty-search-panel'), search=el('input');searchPanel.id='staffLoyaltySearchPanel';searchPanel.hidden=true;search.type='search';search.placeholder='Search campaign or reward';search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);searchPanel.append(search);
+    const results=el('div',null,'mh-loyalty-results-row'), resultsText=el('div'), count=el('p',null,'bh-campaign-results'), clear=el('button','Clear filters','alt mh-loyalty-clear');count.setAttribute('role','status');clear.type='button';clear.hidden=true;resultsText.append(count,clear);results.append(resultsText);host.append(toolbar,searchPanel,results);
+    if(isManager()){
+      const create=el('button','+ Create','alt mh-loyalty-create'), panel=el('div',null,'mh-loyalty-create-panel');
+      panel.id='staffLoyaltyCreatePanel';panel.hidden=true;create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-expanded','false');results.append(create);campaignEditor(panel,null);panel.querySelector('details').open=true;host.append(panel);
+      create.onclick=()=>{panel.hidden=!panel.hidden;create.textContent=panel.hidden?'+ Create':'Close';create.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('input').focus();};
+    }
+    const empty=el('p',campaigns.length?'No loyalty campaigns match your search or filter.':'No loyalty campaigns yet.','bh-campaign-empty-filter');host.append(empty);
+    let filter='all';
+    function apply(){
+      const q=search.value.trim().toLowerCase();let shown=0;
+      for(const [campaign,node] of cards){const active=campaign.active?'active':'paused';node.hidden=!(filter==='all'||filter===active)||!String(campaign.name+' '+(campaign.reward||'')).toLowerCase().includes(q);if(!node.hidden)shown++;}
+      count.textContent=BizHuntMerchantUI.loyaltyCount(shown,cards.length);empty.hidden=shown>0;clear.hidden=filter==='all'&&!q;
+      for(const b of filters.children){const on=b.dataset.filter===filter;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));}
+    }
+    const activeCount=campaigns.filter(c=>c.active).length;
+    for(const [key,label,n] of [['all','All',campaigns.length],['active','Active',activeCount],['paused','Paused',campaigns.length-activeCount]]){
+      const button=el('button',label+' ');button.type='button';button.dataset.filter=key;button.append(el('span',String(n),'mh-filter-count'));button.onclick=()=>{filter=key;apply();};filters.append(button);
+    }
+    clear.onclick=()=>{search.value='';filter='all';apply();};search.addEventListener('input',apply);BizHuntMerchantUI.bindLoyaltySearch(searchButton,searchPanel,search,apply);
+    for(const c of campaigns){const s=el('section',null,'bh-campaign-v2'),top=el('div',null,'bh-campaign-v2-top'),icon=el('div','★','bh-campaign-v2-icon'),name=el('div',null,'bh-campaign-v2-name');if(/^#[0-9a-f]{6}$/i.test(c.card_color||''))icon.style.background=c.card_color;name.append(el('strong',c.name),el('small','Loyalty stamp card'));top.append(icon,name,badge(c.active?'● Active':'Ⅱ Paused',c.active));const reward=el('div',null,'bh-campaign-v2-reward');reward.append(el('small','REWARD'),el('strong','🎁 '+(c.reward||'Not set')));s.append(top,reward);staffCover(s);readRow(s,'Stamp goal',c.stamp_goal+' stamps');if(c.stamps!=null&&c.rewards!=null)metrics(s,c,[['stamps','Stamps issued','⭐'],['rewards','Rewards redeemed','🎁']]);if(isManager())campaignEditor(s,c);host.append(s);cards.push([c,s]);}
+    apply();
   }
   function lifecycle(p){const now=Date.now();if(p.ends_at&&Date.parse(p.ends_at)<=now)return 'Expired';if(p.starts_at&&Date.parse(p.starts_at)>now)return 'Scheduled';return p.active?'Live':'Paused';}
   function promoView(){
-    heading('ATTRACT NEW CUSTOMERS','Promos & activity 🎟️');
     const summary=card('Promotion performance');metrics(summary,{live:data.promos.filter(p=>lifecycle(p)==='Live').length,total:data.promos.length,redeemed:data.overview?.promo_redemptions},[['live','Live promotions','🎟️'],['total','Total promotions','📋'],['redeemed','All-time redeems','✓']]);
     if(isManager())promoEditor(card('Manage promotions'));if(!data.promos.length){card('No promotions yet').append(el('p','Promotions published by the business owner will appear here.','muted'));return;}
     for(const p of data.promos){const s=el('section'),top=el('div',null,'row'),title=el('h3',p.title),state=lifecycle(p);top.append(title,badge(state,state==='Live'));s.classList.add('bh-promo-list-card');s.append(top,el('p',p.description||'No description.'));staffCover(s);readRow(s,'Starts',dateLabel(p.starts_at));readRow(s,'Ends',dateLabel(p.ends_at));if(p.distribution_mode)readRow(s,'Distribution',p.distribution_mode==='first_come'?'First come, first served':'Guaranteed voucher');if(p.terms){const terms=el('div',null,'promo-terms');terms.append(el('strong','Terms & conditions'),el('p',p.terms,'muted'));s.append(terms);}if(p.redeems!=null)readRow(s,'Redeemed vouchers',p.redeems);if(isManager())toggleManager(s,p.active?'Pause promotion':'Resume promotion','promo_status',p.id,!p.active);$('content').append(s);}
@@ -95,12 +117,12 @@
     const location=group('Location & service area');readRow(location,'Address',b.location);if(b.service_area)readRow(location,'Service area',b.service_area);const contact=group('Contact & social links');readRow(contact,'Phone',b.phone);readRow(contact,'Website',b.website);readRow(contact,'Instagram',b.instagram);
     if(b.photo_count!=null&&b.menu_count!=null){const media=group('Photos & menu');readRow(media,'Photos',b.photo_count);readRow(media,'Menu files',b.menu_count);}const verification=group('Business verification');verification.append(badge(b.verification_status||'Not verified',b.verification_status==='verified'));if(window.bizhuntAppearance){const control=window.bizhuntAppearance.control();control.classList.add('bh-store-section');control.dataset.bhMerchantAppearance='true';sections.append(control);}$('content').append(sections);if(isManager())businessEditor(card('Manage business details'),b);
   }
-  function render(){stop();$('content').replaceChildren();$('bhStaffSwitch').replaceChildren();$('bhStaffMenu').replaceChildren();nav();if(current!=='scanner')$('content').append(el('p',isManager()?'Manager access · Daily operations':'🔒 View only · Cashier access','cashier-read-only'));
+  function render(){stop();$('mhStaffIdentity').hidden=current!=='business';$('content').replaceChildren();$('bhStaffSwitch').replaceChildren();$('bhStaffMenu').replaceChildren();nav();if(current!=='scanner')$('content').append(el('p',isManager()?'Manager access · Daily operations':'🔒 View only · Cashier access','cashier-read-only'));
     if(current==='overview'){overview();if(isManager())void managerAnalytics();}
     if(current==='campaigns')campaignView();
     if(current==='promos')promoView();
     if(current==='business')businessView();
-    if(current==='scanner'){heading('VERIFY CUSTOMER VISITS','Scanner ▦');const hero=el('div',null,'scan-hero');hero.append(el('strong','Scan customer QR'),el('p','Issue stamps or redeem rewards and promo vouchers.'));$('content').append(hero);scanner();const s=card('My recent transactions');if(!data.history.length)s.append(el('p','No transactions yet.','muted'));for(const h of data.history){const row=el('div',null,'tx');row.append(el('strong',h.action+' · '+h.label),el('br'),el('span',new Date(h.occurred_at).toLocaleString(),'muted'));s.append(row);}}
+    if(current==='scanner'){const hero=el('div',null,'scan-hero');hero.append(el('strong','Scan customer QR'),el('p','Issue stamps or redeem rewards and promo vouchers.'));$('content').append(hero);scanner();const s=card('My recent transactions');if(!data.history.length)s.append(el('p','No transactions yet.','muted'));for(const h of data.history){const row=el('div',null,'tx');row.append(el('strong',h.action+' · '+h.label),el('br'),el('span',new Date(h.occurred_at).toLocaleString(),'muted'));s.append(row);}}
   }
   function scanner(){const s=card('Simple scanner'),type=el('select');s.className='scanner-card';type.setAttribute('aria-label','QR type');type.id='scanType';for(const [value,label] of [['loyalty','Loyalty QR'],['promo','Promo voucher QR']])type.append(new Option(label,value));const campaign=el('select');campaign.setAttribute('aria-label','Active campaign');for(const c of data.campaigns.filter(c=>c.active))campaign.append(new Option(c.name,c.id));const code=el('input');code.setAttribute('aria-label','Customer QR code');code.placeholder='Paste customer QR code';code.autocomplete='off';const camera=el('button','Open QR scanner','alt'),video=el('video'),confirm=el('button','Verify code'),result=el('p');video.hidden=true;video.playsInline=true;video.muted=true;video.setAttribute('playsinline','');let verified=null;
     function reset(){verified=null;confirm.textContent=type.value==='promo'?'Verify & redeem':'Verify code';result.textContent='';}
