@@ -55,15 +55,24 @@
   function managerForm(host,title,action,target,fields,build){
     const details=el('details',null,'manager-form'),summary=el('summary',title),form=el('form'),inputs={};details.append(summary,form);
     for(const f of fields){const label=el('label',f.label),input=el(f.options?'select':f.type==='textarea'?'textarea':'input');if(f.options){for(const [value,name] of f.options)input.append(new Option(name,value));}else if(f.type!=='textarea')input.type=f.type||'text';input.value=f.value??'';if(f.required)input.required=true;if(f.maxLength)input.maxLength=f.maxLength;if(f.min!=null)input.min=f.min;if(f.max!=null)input.max=f.max;label.append(input);form.append(label);inputs[f.key]=input;}
-    const button=el('button','Save changes');button.type='submit';form.append(button);form.onsubmit=e=>{e.preventDefault();try{const payload=build(inputs);void managerAction(action,target,payload,button);}catch(error){status(error.message);}};host.append(details);
+    const button=el('button','Save changes');button.type='submit';form.append(button);form.onsubmit=e=>{e.preventDefault();try{const payload=build(inputs);void managerAction(action,target,payload,button);}catch(error){status(error.message);}};host.append(details);return details;
   }
   const fieldsValue=inputs=>Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value]));
   function toggleManager(host,label,action,id,active){const button=el('button',label,'alt manager-action');button.type='button';button.onclick=()=>{if(window.confirm(label+'?'))void managerAction(action,id,{active},button);};host.append(button);}
-  function campaignEditor(host,c){
+  function campaignEditor(host,c,menu){
     const fields=[{key:'name',label:'Campaign name',required:true,maxLength:100,value:c?.name},{key:'card_color',label:'Card color',type:'color',value:c?.card_color||'#7042dc'}];
     if(!c)fields.push({key:'reward',label:'Reward',required:true,maxLength:200},{key:'stamp_goal',label:'Stamp goal',type:'number',required:true,min:2,max:20,value:5});
-    managerForm(host,c?'Edit appearance':'Create loyalty campaign',c?'campaign_appearance':'campaign_create',c?.id||null,fields,inputs=>{const v=fieldsValue(inputs);if(!c)v.stamp_goal=Number(v.stamp_goal);return v;});
-    if(c)toggleManager(host,c.active?'Pause campaign':'Resume campaign','campaign_status',c.id,!c.active);
+    const editor=managerForm(host,c?'Edit appearance':'Create loyalty campaign',c?'campaign_appearance':'campaign_create',c?.id||null,fields,inputs=>{const v=fieldsValue(inputs);if(!c)v.stamp_goal=Number(v.stamp_goal);return v;});
+    if(c&&menu){
+      const panel=menu.querySelector('.mh-loyalty-menu-panel'), summary=menu.querySelector('summary'), edit=el('button','Edit appearance');
+      editor.hidden=true;editor.open=true;editor.querySelector('summary').hidden=true;editor.id='staff-edit-campaign-'+c.id;
+      edit.type='button';edit.setAttribute('aria-controls',editor.id);edit.setAttribute('aria-expanded','false');panel.append(edit);
+      const cancel=el('button','Cancel','alt');cancel.type='button';editor.querySelector('form').append(cancel);
+      cancel.onclick=()=>{editor.hidden=true;edit.setAttribute('aria-expanded','false');summary.focus();};
+      edit.onclick=()=>{editor.hidden=!editor.hidden;edit.setAttribute('aria-expanded',String(!editor.hidden));menu.open=false;if(editor.hidden)summary.focus();else editor.querySelector('input').focus();};
+      const statusButton=el('button',c.active?'Pause campaign':'Resume campaign');statusButton.type='button';panel.append(statusButton);
+      statusButton.onclick=()=>{menu.open=false;summary.focus();if(window.confirm(statusButton.textContent+'?'))void managerAction('campaign_status',c.id,{active:!c.active},statusButton);};
+    }
   }
   function promoEditor(host){
     managerForm(host,'Create promotion','promo_create',null,[{key:'title',label:'Title',required:true,maxLength:100},{key:'description',label:'Description',type:'textarea',maxLength:1000},{key:'terms',label:'Terms & conditions',type:'textarea',maxLength:1000},{key:'starts_at',label:'Starts',type:'datetime-local',required:true},{key:'ends_at',label:'Ends',type:'datetime-local',required:true},{key:'distribution_mode',label:'Distribution',options:[['guaranteed','Guaranteed voucher'],['first_come','First come, first served']],value:'guaranteed'},{key:'cap',label:'Maximum saves / redeems (optional)',type:'number',min:1}],inputs=>{const v=fieldsValue(inputs);v.starts_at=new Date(v.starts_at).toISOString();v.ends_at=new Date(v.ends_at).toISOString();v.cap=v.cap?Number(v.cap):null;return v;});
@@ -81,7 +90,7 @@
     const searchButton=el('button',null,'mh-loyalty-search-button');searchButton.type='button';searchButton.title='Search loyalty campaigns';searchButton.setAttribute('aria-label',searchButton.title);searchButton.setAttribute('aria-expanded','false');searchButton.setAttribute('aria-controls','staffLoyaltySearchPanel');searchButton.innerHTML=BizHuntMerchantUI.icon('search');
     toolbar.append(filters,searchButton);
     const searchPanel=el('div',null,'mh-loyalty-search-panel'), search=el('input');searchPanel.id='staffLoyaltySearchPanel';searchPanel.hidden=true;search.type='search';search.placeholder='Search campaign or reward';search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);searchPanel.append(search);
-    const results=el('div',null,'mh-loyalty-results-row'), resultsText=el('div'), count=el('p',null,'bh-campaign-results'), clear=el('button','Clear filters','alt mh-loyalty-clear');count.setAttribute('role','status');clear.type='button';clear.hidden=true;resultsText.append(count,clear);results.append(resultsText);host.append(toolbar,searchPanel,results);
+    const results=el('div',null,'mh-loyalty-results-row'), clear=el('button','Clear filters','alt mh-loyalty-clear');clear.type='button';clear.hidden=true;results.append(clear);host.append(toolbar,searchPanel,results);
     if(isManager()){
       const create=el('button','+ Create','alt mh-loyalty-create'), panel=el('div',null,'mh-loyalty-create-panel');
       panel.id='staffLoyaltyCreatePanel';panel.hidden=true;create.type='button';create.setAttribute('aria-controls',panel.id);create.setAttribute('aria-expanded','false');results.append(create);campaignEditor(panel,null);panel.querySelector('details').open=true;host.append(panel);
@@ -92,7 +101,7 @@
     function apply(){
       const q=search.value.trim().toLowerCase();let shown=0;
       for(const [campaign,node] of cards){const active=campaign.active?'active':'paused';node.hidden=!(filter==='all'||filter===active)||!String(campaign.name+' '+(campaign.reward||'')).toLowerCase().includes(q);if(!node.hidden)shown++;}
-      count.textContent=BizHuntMerchantUI.loyaltyCount(shown,cards.length);empty.hidden=shown>0;clear.hidden=filter==='all'&&!q;
+      empty.hidden=shown>0;clear.hidden=filter==='all'&&!q;
       for(const b of filters.children){const on=b.dataset.filter===filter;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));}
     }
     const activeCount=campaigns.filter(c=>c.active).length;
@@ -100,7 +109,23 @@
       const button=el('button',label+' ');button.type='button';button.dataset.filter=key;button.append(el('span',String(n),'mh-filter-count'));button.onclick=()=>{filter=key;apply();};filters.append(button);
     }
     clear.onclick=()=>{search.value='';filter='all';apply();};search.addEventListener('input',apply);BizHuntMerchantUI.bindLoyaltySearch(searchButton,searchPanel,search,apply);
-    for(const c of campaigns){const s=el('section',null,'bh-campaign-v2'),top=el('div',null,'bh-campaign-v2-top'),icon=el('div','★','bh-campaign-v2-icon'),name=el('div',null,'bh-campaign-v2-name');if(/^#[0-9a-f]{6}$/i.test(c.card_color||''))icon.style.background=c.card_color;name.append(el('strong',c.name),el('small','Loyalty stamp card'));top.append(icon,name,badge(c.active?'● Active':'Ⅱ Paused',c.active));const reward=el('div',null,'bh-campaign-v2-reward');reward.append(el('small','REWARD'),el('strong','🎁 '+(c.reward||'Not set')));s.append(top,reward);staffCover(s);readRow(s,'Stamp goal',c.stamp_goal+' stamps');if(c.stamps!=null&&c.rewards!=null)metrics(s,c,[['stamps','Stamps issued','⭐'],['rewards','Rewards redeemed','🎁']]);if(isManager())campaignEditor(s,c);host.append(s);cards.push([c,s]);}
+    for(const c of campaigns){
+      const card=el('section',null,'bh-campaign-v2 mh-loyalty-card'),head=el('div',null,'mh-loyalty-card-head'),title=el('div',null,'mh-loyalty-card-title');
+      if(/^#[0-9a-f]{6}$/i.test(c.card_color||''))card.style.setProperty('--mh-campaign-accent',c.card_color);
+      title.append(el('h3',c.name),badge(c.active?'Active':'Paused',c.active));head.append(title);
+      let menu;
+      if(isManager()){menu=el('details',null,'mh-loyalty-menu');const summary=el('summary','⋯');summary.title='Campaign options';summary.setAttribute('aria-label','Options for '+c.name);menu.append(summary,el('div',null,'mh-loyalty-menu-panel'));head.append(menu);}
+      const reward=el('p',null,'mh-loyalty-reward'), arrow=el('span',' → ');arrow.setAttribute('aria-hidden','true');reward.append(String(c.stamp_goal)+' stamps',arrow,el('span',' earns ','mh-sr-only'),c.reward||'Not set');card.append(head,reward);
+      const stats=el('div',null,'mh-loyalty-stats');stats.setAttribute('aria-label','Campaign activity');
+      for(const [value,label] of [[c.customers_with_stamps,'Customers'],[c.customers_with_multiple_stamps,'Customers with 2+ stamps'],[c.stamps,'Stamps issued'],[c.rewards,'Rewards redeemed']]){
+        if(value==null||!Number.isSafeInteger(Number(value))||Number(value)<0)continue;
+        const metric=el('div');metric.append(el('strong',Number(value)),el('span',label));stats.append(metric);
+      }
+      if(stats.children.length)card.append(stats);
+      if(menu)campaignEditor(card,c,menu);
+      host.append(card);cards.push([c,card]);
+    }
+    BizHuntMerchantUI.bindLoyaltyMenus(host);
     apply();
   }
   function lifecycle(p){const now=Date.now();if(p.ends_at&&Date.parse(p.ends_at)<=now)return 'Expired';if(p.starts_at&&Date.parse(p.starts_at)>now)return 'Scheduled';return p.active?'Live':'Paused';}
