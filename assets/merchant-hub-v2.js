@@ -39,17 +39,15 @@ window.BizHuntMerchantUI=(()=>{
    dialog.addEventListener('close',()=>{if(trigger.isConnected)trigger.focus();});
    return close;
  }
- const loyaltyPalette=[["Sky blue","#B9DDFC"],["Periwinkle","#C9D0FF"],["Lilac","#DDC8F4"],["Rose","#F5CBDC"],["Coral","#FFC9C2"],["Peach","#FFD7C1"],["Apricot","#FFD7A6"],["Butter yellow","#FFE9A1"],["Mint","#BCE9CF"],["Sage","#C9DBC2"],["Soft teal","#B6E3DE"],["Slate blue","#C5D4EA"]];
- const loyaltyDefaultColor=loyaltyPalette[0][1];
- function loyaltyPreviewInk(hex){
-   const [r,g,b]=(hex.slice(1).match(/../g)||[]).map(x=>{const v=parseInt(x,16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;});
-   return .2126*r+.7152*g+.0722*b>=.21?'#17233d':'#ffffff';
- }
+ const loyaltyPalette=[["Red","#E36361"],["Rose","#D45689"],["Violet","#8E57BD"],["Indigo","#5868C5"],["Blue","#5B9AE8"],["Cyan","#43B6D5"],["Teal","#40A99D"],["Green","#67A968"],["Lime","#A8C85B"],["Amber","#EBC050"],["Orange","#ED9B50"],["Blue-gray","#7893A7"]];
+ const loyaltyDefaultColor=loyaltyPalette[4][1];
+ function loyaltyLuminance(hex){const [r,g,b]=hex.slice(1).match(/../g).map(x=>{const v=parseInt(x,16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*b;}
+ function loyaltyPreviewInk(hex){const luminance=loyaltyLuminance(hex);if((luminance+.05)/(loyaltyLuminance('#17233d')+.05)>=4.5)return '#17233d';if(1.05/(luminance+.05)>=4.5)return '#ffffff';return '#000000';}
  function loyaltyPaletteUI(value){
    const current=/^#[0-9a-f]{6}$/i.test(value||'')?value.toUpperCase():loyaltyDefaultColor;
    return '<div class="mh-loyalty-palette" role="group" aria-label="Card color">'+loyaltyPalette.map(([name,hex])=>{
      const selected=hex===current;
-     return '<button type="button" class="mh-loyalty-swatch" data-loyalty-color="'+hex+'" aria-label="'+name+'" title="'+name+'" aria-pressed="'+selected+'" style="--mh-swatch:'+hex+'"><span aria-hidden="true">✓</span></button>';
+     return '<button type="button" class="mh-loyalty-swatch" data-loyalty-color="'+hex+'" aria-label="'+name+'" title="'+name+'" aria-pressed="'+selected+'" style="--mh-swatch:'+hex+';--mh-swatch-ink:'+loyaltyPreviewInk(hex)+'"><span aria-hidden="true">✓</span></button>';
    }).join('')+'</div>'+(!loyaltyPalette.some(([,hex])=>hex===current)?'<p class="mh-loyalty-legacy">Current color stays until you choose a new one.</p>':'');
  }
  function bindLoyaltyPalette(root,input){

@@ -124,13 +124,13 @@ html[data-bh-theme="dark"] .mh-loyalty-form-error{color:#fda4af}
 .mh-loyalty-goals span{display:grid;place-items:center;min-height:40px;border:1px solid var(--mh-line);border-radius:10px;background:var(--mh-nav);color:var(--mh-ink);font-weight:700}
 .mh-loyalty-goals input:checked+span{border-color:var(--mh-active-label);background:var(--mh-active);color:var(--mh-active-label)}
 .mh-loyalty-goals input:focus-visible+span,.mh-loyalty-swatch:focus-visible{outline:2px solid var(--mh-active-label);outline-offset:2px}
-.mh-loyalty-palette .mh-loyalty-swatch{height:38px;padding:0;border:1px solid #17233d30;border-radius:9px;background:var(--mh-swatch);color:#17233d;cursor:pointer}
+.mh-loyalty-palette .mh-loyalty-swatch{height:38px;padding:0;border:1px solid #17233d30;border-radius:9px;background:var(--mh-swatch);color:var(--mh-swatch-ink,#17233d);cursor:pointer}
 .mh-loyalty-swatch:not([aria-pressed="true"]) span{visibility:hidden}
 .mh-loyalty-palette .mh-loyalty-swatch[aria-pressed="true"]{outline:1px solid var(--mh-active-label);outline-offset:1px}
 .mh-loyalty-legacy{margin:6px 0 0;font-size:11px}
 .mh-loyalty-wallet-preview{display:grid;gap:5px;margin-top:12px}
 .mh-loyalty-wallet-preview small{font-size:11px;font-weight:700}
-#campaignPreviewCard{display:grid;gap:4px;min-width:0;padding:11px 12px;border-radius:12px;overflow-wrap:anywhere;background:#B9DDFC;color:#17233d}
+#campaignPreviewCard{display:grid;gap:4px;min-width:0;padding:11px 12px;border-radius:12px;overflow-wrap:anywhere;background:#5B9AE8;color:#17233d}
 #campaignPreviewName{font-size:13px;color:inherit}
 #campaignPreviewReward{font-size:15px;font-weight:800;color:inherit}
 .mh-loyalty-notify{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:10px;padding:0 6px 0 0;font-weight:700;cursor:pointer}
