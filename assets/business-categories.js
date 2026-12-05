@@ -1,0 +1,2 @@
+/* Categories offered for setup and owner updates. */
+window.BizHuntBusinessCategories = Object.freeze(["Café", "Restaurant", "Bakery", "Retail", "Beauty", "Aircon Repair", "Auto Repair", "Barber Shop", "Car Wash", "Dental Clinic", "Electrical", "Fitness", "Flower Shop", "Grocery", "Hardware", "Laundry", "Locksmith", "Massage & Spa", "Medical Clinic", "Pet Grooming", "Pet Shop", "Pharmacy", "Photography Studio", "Plumbing", "Printing Services", "Roadside Assistance", "Salon", "Spa & Wellness", "Tailoring", "Travel Agency", "Vulcanizing", "Water Refilling", "Other"]);
