@@ -20,11 +20,11 @@ window.BizHuntMerchantUI=(()=>{
    root.addEventListener('focusin',e=>otherMenus(e.target));
    root.addEventListener('keydown',e=>{const menu=e.target.closest('.mh-loyalty-menu[open]');if(e.key==='Escape'&&menu){e.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});
  }
- function bindLoyaltySearch(toggle,panel,input,onClose){
+ function bindLoyaltySearch(toggle,panel,input,onClose,labels={open:"Search loyalty campaigns",close:"Close loyalty search"}){
    const group=toggle.closest('.mh-loyalty-search-group');
    function setOpen(open){
      group.toggleAttribute('data-search-open',open);panel.inert=!open;
-     toggle.setAttribute('aria-expanded',String(open));toggle.title=open?'Close loyalty search':'Search loyalty campaigns';toggle.setAttribute('aria-label',toggle.title);
+     toggle.setAttribute('aria-expanded',String(open));toggle.title=open?labels.close:labels.open;toggle.setAttribute('aria-label',toggle.title);
      if(open)input.focus();
      else{input.value='';onClose();toggle.focus();}
    }
