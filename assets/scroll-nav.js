@@ -13,6 +13,7 @@
  }
  function createController(win,{allowed=()=>false,frameAllowed=()=>false}={}){
   const doc=win.document,reduce=win.matchMedia?.("(prefers-reduced-motion: reduce)");let state=initial(win.scrollY),frame=null,frameCleanup=null,onFrameLayout=null;
+  let keepDiscoverHidden=false,touchStart=null;
   const position=w=>{const d=w.document.scrollingElement||w.document.documentElement;return {y:w.scrollY||0,max:Math.max(0,d.scrollHeight-w.innerHeight)}};
   const blocked=d=>[...d.querySelectorAll('dialog[open], [aria-modal="true"], #bhNotificationOverlay, #bhSuccessBackdrop, #bhTourOverlay, #bhWalletRedeemOverlay')].some(el=>el.getClientRects().length>0&&!el.closest("[hidden]"))||!!d.activeElement?.matches?.('input,textarea,select,[contenteditable="true"]')||d.body.classList.contains("bh-tour-active");
   const feedOpen=w=>{try{return frameAllowed()&&w.document.getElementById("feedTab")?.getAttribute("aria-selected")==="true"&&!w.document.getElementById("feedSection")?.hidden&&!blocked(w.document)}catch(_){return false}};
@@ -25,16 +26,26 @@
    const nav=doc.getElementById("nav");if(nav)nav.inert=hidden;const dock=doc.getElementById("discoverViewDock");if(dock)dock.inert=false;
    if(changed)onFrameLayout?.();
   }
-  function reset(w=frame?.contentWindow||win){let y=0;try{y=position(w).y}catch(_){}state=initial(y);apply(false)}
-  function scroll(w){if(frame&&w===win){if(!feedOpen(frame.contentWindow))reset(win);return}if(w!==win&&w!==frame?.contentWindow)return;let p;try{p=position(w)}catch(_){reset(win);return}state=step(state,p.y,p.max,eligible(w));apply(state.hidden)}
+  function reset(w=frame?.contentWindow||win){keepDiscoverHidden=false;touchStart=null;let y=0;try{y=position(w).y}catch(_){}state=initial(y);apply(false)}
+  function scroll(w){if(keepDiscoverHidden&&w===win)return;if(frame&&w===win){if(!feedOpen(frame.contentWindow))reset(win);return}if(w!==win&&w!==frame?.contentWindow)return;let p;try{p=position(w)}catch(_){reset(win);return}state=step(state,p.y,p.max,eligible(w));apply(state.hidden)}
   const rootScroll=()=>scroll(win);win.addEventListener("scroll",rootScroll,{passive:true});
-  win.addEventListener("resize",()=>reset(),{passive:true});win.addEventListener("pageshow",()=>reset());win.addEventListener("focus",()=>reset());reduce?.addEventListener?.("change",()=>reset());
-  const revealOnKey=e=>{if(e.key==="Tab"||e.key==="Escape")reset()};
+  // A redraw can clamp scrollY or return focus from the geolocation prompt.
+  // Neither means the person scrolled back up.
+  function preserveDiscoverVisibility(){keepDiscoverHidden=state.hidden&&!frame}
+  const refreshLayout=()=>{if(keepDiscoverHidden)apply(true);else reset()};
+  win.addEventListener("resize",refreshLayout,{passive:true});win.addEventListener("pageshow",()=>reset());win.addEventListener("focus",refreshLayout);reduce?.addEventListener?.("change",()=>reset());
+  const onMap=e=>!!e.target?.closest?.("#discoverMap");
+  win.addEventListener("wheel",e=>{if(keepDiscoverHidden&&!e.ctrlKey&&!onMap(e)&&e.deltaY<0&&Math.abs(e.deltaY)>Math.abs(e.deltaX))reset()},{passive:true,capture:true});
+  win.addEventListener("touchstart",e=>{const p=e.touches[0];touchStart=keepDiscoverHidden&&!onMap(e)&&e.touches.length===1?{x:p.clientX,y:p.clientY}:null},{passive:true,capture:true});
+  win.addEventListener("touchmove",e=>{if(!touchStart||e.touches.length!==1){touchStart=null;return}const p=e.touches[0],dx=p.clientX-touchStart.x,dy=p.clientY-touchStart.y;if(dy>=SHOW&&dy>Math.abs(dx))reset()},{passive:true,capture:true});
+  const clearTouch=()=>{touchStart=null};
+  win.addEventListener("touchend",clearTouch,{passive:true,capture:true});win.addEventListener("touchcancel",clearTouch,{passive:true,capture:true});
+  const revealOnKey=e=>{if(e.key==="Tab"||e.key==="Escape"||(keepDiscoverHidden&&["ArrowUp","PageUp","Home"].includes(e.key)&&!onMap(e)))reset()};
   // Pointer focus happens before click. Do not move the Discover switcher out from under the pointer.
   const inDiscoverDock=e=>!!e.target?.closest?.("#discoverViewDock");
-  const revealOnClick=e=>{if(!inDiscoverDock(e)&&e.target?.closest?.("button,a,input,select,textarea,summary,[role=button]"))reset()};
-  const revealOnFocus=e=>{if(!inDiscoverDock(e))reset()};
-  doc.addEventListener("keydown",revealOnKey,true);doc.addEventListener("click",revealOnClick,true);doc.addEventListener("focusin",revealOnFocus,true);doc.addEventListener("visibilitychange",()=>reset());
+  const revealOnClick=e=>{if(!inDiscoverDock(e)&&!(keepDiscoverHidden&&onMap(e))&&e.target?.closest?.("button,a,input,select,textarea,summary,[role=button]"))reset()};
+  const revealOnFocus=e=>{if(!inDiscoverDock(e)&&!(keepDiscoverHidden&&onMap(e)))reset()};
+  doc.addEventListener("keydown",revealOnKey,true);doc.addEventListener("click",revealOnClick,true);doc.addEventListener("focusin",revealOnFocus,true);doc.addEventListener("visibilitychange",refreshLayout);
   function detachFrame(){frameCleanup?.();frameCleanup=null;frame=null;onFrameLayout=null;reset(win)}
   function attachFrame(next,layout){
    detachFrame();try{
@@ -46,7 +57,7 @@
     frameCleanup=()=>{child.removeEventListener("scroll",handle);d.removeEventListener("keydown",revealOnKey,true);d.removeEventListener("click",revealOnClick,true);d.removeEventListener("focusin",focus,true);observer?.disconnect()};
    }catch(_){detachFrame()}
   }
-  return {reset,attachFrame,detachFrame,hidden:()=>state.hidden};
+  return {reset,preserveDiscoverVisibility,attachFrame,detachFrame,hidden:()=>state.hidden};
  }
  return {initial,step,createController};
 });
