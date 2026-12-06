@@ -30,8 +30,11 @@
   const rootScroll=()=>scroll(win);win.addEventListener("scroll",rootScroll,{passive:true});
   win.addEventListener("resize",()=>reset(),{passive:true});win.addEventListener("pageshow",()=>reset());win.addEventListener("focus",()=>reset());reduce?.addEventListener?.("change",()=>reset());
   const revealOnKey=e=>{if(e.key==="Tab"||e.key==="Escape")reset()};
-  const revealOnClick=e=>{if(e.target?.closest?.("button,a,input,select,textarea,summary,[role=button]"))reset()};
-  doc.addEventListener("keydown",revealOnKey,true);doc.addEventListener("click",revealOnClick,true);doc.addEventListener("focusin",()=>reset(),true);doc.addEventListener("visibilitychange",()=>reset());
+  // Pointer focus happens before click. Do not move the Discover switcher out from under the pointer.
+  const inDiscoverDock=e=>!!e.target?.closest?.("#discoverViewDock");
+  const revealOnClick=e=>{if(!inDiscoverDock(e)&&e.target?.closest?.("button,a,input,select,textarea,summary,[role=button]"))reset()};
+  const revealOnFocus=e=>{if(!inDiscoverDock(e))reset()};
+  doc.addEventListener("keydown",revealOnKey,true);doc.addEventListener("click",revealOnClick,true);doc.addEventListener("focusin",revealOnFocus,true);doc.addEventListener("visibilitychange",()=>reset());
   function detachFrame(){frameCleanup?.();frameCleanup=null;frame=null;onFrameLayout=null;reset(win)}
   function attachFrame(next,layout){
    detachFrame();try{
