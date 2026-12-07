@@ -37,24 +37,39 @@
  }
  const activated=(storage,owner)=>write(storage,activationKey+owner,"1");
  const slides=[
-  {style:"welcome",tag:"YOUR LOCAL EXPLORER",title:"Discover local. Earn more.",body:"Meet Hunti, your guide to finding local favorites and getting more out of every visit.",symbol:"✦"},
-  {style:"discover",tag:"DISCOVER",title:"Find your next favorite",body:"Explore cafés, restaurants, and local businesses. Check menus, hours, and what’s nearby before you go.",symbol:"⌖"},
-  {style:"rewards",tag:"EARN",title:"Make visits count",body:"Show My QR at participating businesses to collect stamps, then track your progress and rewards in Wallet.",symbol:"★"},
-  {style:"community",tag:"CONNECT",title:"Find your community",body:"Find local groups, explore their events, and unlock perks from community partners.",symbol:"♡"}
+  {scene:"welcome",title:"Your city. Your next adventure.",body:"Discover local. Earn more."},
+  {scene:"discover",title:"Find your next favorite.",body:"Explore cafés, restaurants, and local gems."},
+  {scene:"rewards",title:"Make every visit count.",body:"Collect stamps and unlock rewards."},
+  {scene:"community",title:"Better together.",body:"Join communities and share your favorites."}
  ];
- const brand='<span class="bh-onboarding-brand" aria-label="BizHunt">Biz<b>Hunt</b> <span aria-hidden="true">✦</span></span>';
- const art=(style,symbol)=>'<div class="bh-onboarding-art bh-onboarding-art--'+style+'" aria-hidden="true"><span class="bh-onboarding-orbit"></span><span class="bh-onboarding-spark">✦</span><img src="../assets/hunti-compass.svg" width="154" height="154" alt=""><span class="bh-onboarding-badge">'+symbol+'</span></div>';
+ const brand='<span class="bh-onboarding-brand" aria-label="BizHunt">BizHunt<span aria-hidden="true">✦</span></span>';
+ const flourish='<svg class="bh-onboarding-flourish" viewBox="0 0 170 22" aria-hidden="true" focusable="false"><path d="M5 18Q67 1 132 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M150 1Q151 8 159 11Q152 13 150 21Q148 14 140 11Q148 8 150 1Z" fill="currentColor"/></svg>';
+ const scenes=new Set([...slides.map(slide=>slide.scene),"nearby","explorer","email"]);
+ const scenePath=scene=>"../assets/onboarding/"+scene+".webp";
+ function art(scene){
+  if(!scenes.has(scene))return "";
+  return '<div class="bh-onboarding-art" aria-hidden="true"><img src="'+scenePath(scene)+'" width="319" height="'+(scene==="nearby"||scene==="explorer"||scene==="email"?306:318)+'" alt="" decoding="async"></div>';
+ }
+ function verificationArt(){return art("email")}
  function mountIntro(host,onFinish){
   let index=0,done=false;
   const finish=(mode)=>{if(done)return;done=true;onFinish(mode)};
   function draw(focus){
-   const slide=slides[index],last=index===slides.length-1;
-   host.innerHTML='<section class="bh-onboarding bh-onboarding-intro" aria-labelledby="bhIntroTitle"><div class="bh-onboarding-top">'+brand+'<button class="bh-onboarding-text" type="button" data-skip>Skip</button></div><div class="bh-onboarding-content">'+art(slide.style,slide.symbol)+'<p class="bh-onboarding-kicker">'+slide.tag+'</p><h1 id="bhIntroTitle" tabindex="-1">'+slide.title+'</h1><p class="bh-onboarding-body">'+slide.body+'</p></div><footer class="bh-onboarding-footer"><p class="bh-onboarding-dots"><span class="bh-onboarding-sr">Step '+(index+1)+' of '+slides.length+'</span>'+slides.map((_,i)=>'<span aria-hidden="true"'+(i===index?' class="current"':'')+'></span>').join("")+'</p><div class="bh-onboarding-actions">'+(index?'<button type="button" class="bh-onboarding-secondary" data-back>Back</button>':'')+'<button type="button" class="bh-onboarding-primary" data-next>'+(last?'Create an account':'Continue')+'</button></div><button class="bh-onboarding-text" type="button" data-login>Already have an account? <strong>Sign in</strong></button></footer></section>';
+   const slide=slides[index],first=index===0,last=index===slides.length-1;
+   const back='<button class="bh-onboarding-text" type="button" data-back>Back</button>';
+   const skip='<button class="bh-onboarding-text" type="button" data-skip>Skip</button>';
+   const signIn=(style)=>'<button class="bh-onboarding-'+style+'" type="button" data-login>Log in</button>';
+   host.innerHTML='<section class="bh-onboarding bh-onboarding-intro" aria-labelledby="bhIntroTitle">'+
+    '<div class="bh-onboarding-top">'+(first?'<span></span>'+brand+skip:back+(last?skip:signIn("text")))+'</div>'+
+    '<div class="bh-onboarding-content">'+art(slide.scene)+'<h1 id="bhIntroTitle" tabindex="-1">'+slide.title+'</h1>'+flourish+'<p class="bh-onboarding-body">'+slide.body+'</p></div>'+
+    '<footer class="bh-onboarding-footer"><p class="bh-onboarding-dots'+(first?' bh-onboarding-sr':'')+'"><span class="bh-onboarding-sr">Step '+(index+1)+' of '+slides.length+'</span>'+(!first?slides.slice(1).map((_,i)=>'<span aria-hidden="true"'+(i===index-1?' class="current"':'')+'></span>').join(""):'')+'</p>'+
+    '<div class="bh-onboarding-actions'+(first||last?' bh-onboarding-stack':'')+'">'+(!first&&!last?skip:'')+'<button type="button" class="bh-onboarding-primary" data-next>'+(first?'Get started':last?'Create an account':'Next')+'</button>'+(first||last?signIn("secondary"):'')+'</div></footer></section>';
    const find=s=>host.querySelector(s);
    find("[data-skip]").onclick=()=>finish("signup");
    find("[data-login]").onclick=()=>finish("login");
    find("[data-next]").onclick=()=>{if(last)finish("signup");else{index++;draw(true)}};
-   if(index)find("[data-back]").onclick=()=>{index--;draw(true)};
+   if(!first)find("[data-back]").onclick=()=>{index--;draw(true)};
+   if(!last){const preload=host.ownerDocument.createElement("img");preload.src=scenePath(slides[index+1].scene)}
    if(focus)find("h1").focus();
   }
   draw(false);
@@ -71,7 +86,7 @@
   }
   function proceed(message=""){welcome=true;welcomeText=message;draw()}
   function draw(){
-   dialog.innerHTML='<div class="bh-onboarding-top">'+brand+'</div><div class="bh-onboarding-content">'+art(welcome?"welcome":"discover",welcome?"✦":"⌖")+'<h2 id="bhActivationTitle" tabindex="-1">'+(welcome?"Welcome to BizHunt!":"Find places near you")+'</h2><p class="bh-onboarding-body">'+(welcome?"You’re ready to explore. Find a place to visit, then start collecting stamps.":"Share your location to see closer businesses first. You can explore without it.")+'</p><p class="bh-onboarding-status" role="status"></p></div><footer class="bh-onboarding-footer"><button type="button" class="bh-onboarding-primary" data-primary>'+(welcome?"Explore Discover":"Use my location")+'</button>'+(welcome?'':'<button type="button" class="bh-onboarding-text" data-later>Not now</button>')+'</footer>';
+   dialog.innerHTML='<div class="bh-onboarding-top">'+brand+'</div><div class="bh-onboarding-content">'+art(welcome?"explorer":"nearby")+'<h2 id="bhActivationTitle" tabindex="-1">'+(welcome?"Welcome, Explorer!":"Explore what’s nearby.")+'</h2>'+flourish+'<p class="bh-onboarding-body">'+(welcome?"Your next favorite place is waiting.":"Find businesses and rewards near you. Location is optional.")+'</p><p class="bh-onboarding-status" role="status"></p></div><footer class="bh-onboarding-footer"><button type="button" class="bh-onboarding-primary" data-primary>'+(welcome?"Start exploring":"Allow location")+'</button>'+(welcome?'':'<button type="button" class="bh-onboarding-text" data-later>Not now</button>')+'</footer>';
    const find=s=>dialog.querySelector(s),primary=find("[data-primary]");
    find("[role=status]").textContent=welcomeText;
    primary.onclick=()=>{
@@ -98,5 +113,5 @@
   // Route changes (e.g. cross-tab sign-out) may close without sorting.
   return ()=>{done=true;dialog.close();dialog.remove()};
  }
- return {seen,shouldIntroduce,beginGoogle,cancelGoogle,newAccountOnReturn,shouldActivate,activated,mountIntro,mountActivation};
+ return {seen,shouldIntroduce,beginGoogle,cancelGoogle,newAccountOnReturn,shouldActivate,activated,mountIntro,mountActivation,verificationArt};
 });
