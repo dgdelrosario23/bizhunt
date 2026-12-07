@@ -60,3 +60,36 @@ test('disabled browser storage does not break auth entry checks or activation',(
  assert.doesNotThrow(()=>onboarding.seen(inaccessible));
  assert.doesNotThrow(()=>onboarding.activated(inaccessible,'me'));
 });
+
+test('the four intro stories show distinct original scenes with decorative artwork and accessible controls',()=>{
+ const assertScenes=['welcome','discover','rewards','community'],rendered=[];
+ const host={
+  ownerDocument:{createElement:()=>({})},set innerHTML(markup){rendered.push(markup);this.controls={}},
+  querySelector(key){return this.controls[key]??=( {focus(){}} )}
+ };
+ let mode;
+ onboarding.mountIntro(host,value=>{mode=value});
+ for(const [i,scene] of assertScenes.entries()){
+  assert.match(rendered[i],new RegExp('/onboarding/'+scene+'\\.webp'));
+  assert.match(rendered[i],/alt=""/);
+  assert.match(rendered[i],new RegExp('Step '+(i+1)+' of 4'));
+  assert.match(rendered[i],/data-skip/);
+  assert.match(rendered[i],/data-login/);
+  host.querySelector('[data-next]').onclick();
+ }
+ assert.equal(mode,'signup');
+ assert.match(onboarding.verificationArt(),/\/onboarding\/email\.webp/);
+});
+
+test('all scene sources are real, distinct WebP assets in the service-worker manifest',()=>{
+ const {readFileSync}=require('node:fs'),{join}=require('node:path'),{createHash}=require('node:crypto');
+ const root=join(__dirname,'..'),sw=readFileSync(join(root,'app','sw.js'),'utf8');
+ const hash=new Set();
+ for(const name of ['welcome','discover','rewards','community','nearby','explorer','email']){
+  const relative='assets/onboarding/'+name+'.webp',data=readFileSync(join(root,relative));
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.ok(sw.includes('"/'+relative+'"'));
+  hash.add(createHash('sha256').update(data).digest('hex'));
+ }
+ assert.equal(hash.size,7);
+});
