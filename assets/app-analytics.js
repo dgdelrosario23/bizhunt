@@ -17,7 +17,8 @@
   const sections = route === "/app/" ? ["discover","deals","profile","wallet"] :
     route === "/hub/" ? ["overview","campaigns","promos","business"] : [];
   const entrySafe = !location.hash && [...new URLSearchParams(location.search)].every(([k,v]) =>
-    (k === "section" && sections.includes(v)) || (route === "/app/" && k === "welcome" && v === "1"));
+    (k === "section" && sections.includes(v)) || (route === "/app/" && k === "welcome" && v === "1") ||
+    (route === "/account/" && (k === "signin" || k === "signup") && v === "1"));
   const [title, names] = config;
   const allowedEvents = new Set(names);
   const screenEvents = new Set(names.filter(x => x.endsWith("_view")));
