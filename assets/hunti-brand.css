@@ -1,0 +1,4 @@
+/* Shared decorative compass mark. The adjacent BizHunt wordmark is still text. */
+img.bh-brand-icon{display:inline-block;box-sizing:border-box;width:1.13em;height:1.13em;max-width:none;vertical-align:-.22em;margin-inline-end:.22em;object-fit:contain;filter:drop-shadow(0 0 1px #dbe7ff)}
+img.bh-brand-icon--single{width:1.2em;height:1.2em}
+img.bh-brand-icon--founder{width:36px;height:36px;margin:0;flex:0 0 36px}
