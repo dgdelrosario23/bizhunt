@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#09163d"/><circle cx="1002" cy="335" r="325" fill="#102759"/><circle cx="1073" cy="353" r="272" fill="#183873"/><path d="M696 532q116 2 153-62t139-76l156-20M749 572q126 14 166-56t161-77l114-16" fill="none" stroke="#5077ce" stroke-width="5" stroke-dasharray="8 14" opacity=".65"/><g font-family="DejaVu Sans,sans-serif">
+<text x="80" y="139" fill="#fff" font-weight="800" font-style="italic" font-size="54">BizHunt<tspan dy="-16" fill="#ffc332" font-size="26">✦</tspan></text>
+<text x="77" y="267" fill="#fff" font-weight="700" font-size="72">Discover local.</text>
+<text x="77" y="352" fill="#ffcc53" font-weight="700" font-size="72">Earn more.</text>
+<text x="80" y="438" fill="#cfddff" font-size="29">Find local favorites. Collect stamps.</text>
+<text x="80" y="480" fill="#cfddff" font-size="29">Unlock rewards.</text>
+<text x="80" y="561" fill="#fff" font-size="23" font-weight="700">bizhunt.app</text></g><circle cx="964" cy="305" r="181" fill="#d7e6ff"/>
+<g transform="translate(786 129) scale(3.7)"><g class="bh-hunti-mark">
+    <circle cx="48" cy="18" r="11" fill="#ffbf31" stroke="#09163d" stroke-width="4"/>
+    <path d="M43 15a6 6 0 0 1 4-3" fill="none" stroke="#fff2b8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="55" r="36" fill="#0b48df" stroke="#09163d" stroke-width="5"/>
+    <path d="M20 55a28 28 0 0 1 26-28" fill="none" stroke="#78a8ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="51" cy="55" r="25" fill="#fff" stroke="#09163d" stroke-width="3"/>
+    <path class="bh-hunti-needle" d="m49 24 11 11 1 12-12-8z" fill="#1a63ff" stroke="#09163d" stroke-linejoin="round" stroke-width="2.8"/>
+    <ellipse cx="42" cy="55" rx="2.8" ry="4.4" fill="#09163d"/>
+    <ellipse cx="62" cy="55" rx="2.8" ry="4.4" fill="#09163d"/>
+    <path d="M46 63q6 3 12 0c0 7-3 10-6 10s-6-3-6-10z" fill="#09163d"/>
+    <path d="M49 69q3-3 6 0-3 4-6 0" fill="#ff8a4c"/>
+  </g></g><g fill="#ffc332"><path d="M0-13Q2-2 13 0Q2 2 0 13Q-2 2-13 0Q-2-2 0-13Z" transform="translate(1120 144) scale(1.55)"/><path d="M0-13Q2-2 13 0Q2 2 0 13Q-2 2-13 0Q-2-2 0-13Z" transform="translate(1133 208) scale(.7)"/><path d="M0-13Q2-2 13 0Q2 2 0 13Q-2 2-13 0Q-2-2 0-13Z" transform="translate(783 427)"/></g></svg>

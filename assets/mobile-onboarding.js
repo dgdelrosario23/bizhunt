@@ -42,7 +42,7 @@
   {scene:"rewards",title:"Make every visit count.",body:"Collect stamps and unlock rewards."},
   {scene:"community",title:"Better together.",body:"Join communities and share your favorites."}
  ];
- const brand='<span class="bh-onboarding-brand" aria-label="BizHunt">BizHunt<span aria-hidden="true">✦</span></span>';
+ const brand='<span class="bh-onboarding-brand" aria-label="BizHunt"><img class="bh-brand-icon" src="/assets/hunti-compass.svg?v=hunti1" width="24" height="24" alt="">BizHunt</span>';
  const flourish='<svg class="bh-onboarding-flourish" viewBox="0 0 170 22" aria-hidden="true" focusable="false"><path d="M5 18Q67 1 132 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M150 1Q151 8 159 11Q152 13 150 21Q148 14 140 11Q148 8 150 1Z" fill="currentColor"/></svg>';
  const scenes=new Set([...slides.map(slide=>slide.scene),"nearby","explorer","email"]);
  const scenePath=scene=>"../assets/onboarding/"+scene+".webp?v=3";

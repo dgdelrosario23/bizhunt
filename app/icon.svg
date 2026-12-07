@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#071d66"/><path d="M96 29C61 29 39 55 39 87c0 34 36 65 57 85 21-20 57-51 57-85 0-32-22-58-57-58z" fill="none" stroke="#ffda16" stroke-width="13" stroke-linejoin="round"/><path d="M83 72c-5-14-9-19-15-23m41 23c5-14 9-19 15-23" fill="none" stroke="#ffda16" stroke-width="6" stroke-linecap="round"/><circle cx="68" cy="49" r="6" fill="#ffda16"/><circle cx="124" cy="49" r="6" fill="#ffda16"/><path d="M79 82c5-13 12-18 17-18s12 5 17 18l-17 12z" fill="#ffda16"/><path d="M93 96C77 73 58 75 54 91c-3 15 12 22 25 16zm6 0c16-23 35-21 39-5 3 15-12 22-25 16z" fill="#fff"/><path d="M73 117q23-16 46 0l-4 13q-19-13-38 0zm7 24q16-12 32 0l-16 15z" fill="#ffda16"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="#e6efff"/><circle cx="96" cy="96" r="75" fill="#f7faff"/><g transform="translate(22 23) scale(1.54)"><g class="bh-hunti-mark">
+    <circle cx="48" cy="18" r="11" fill="#ffbf31" stroke="#09163d" stroke-width="4"/>
+    <path d="M43 15a6 6 0 0 1 4-3" fill="none" stroke="#fff2b8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="55" r="36" fill="#0b48df" stroke="#09163d" stroke-width="5"/>
+    <path d="M20 55a28 28 0 0 1 26-28" fill="none" stroke="#78a8ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="51" cy="55" r="25" fill="#fff" stroke="#09163d" stroke-width="3"/>
+    <path class="bh-hunti-needle" d="m49 24 11 11 1 12-12-8z" fill="#1a63ff" stroke="#09163d" stroke-linejoin="round" stroke-width="2.8"/>
+    <ellipse cx="42" cy="55" rx="2.8" ry="4.4" fill="#09163d"/>
+    <ellipse cx="62" cy="55" rx="2.8" ry="4.4" fill="#09163d"/>
+    <path d="M46 63q6 3 12 0c0 7-3 10-6 10s-6-3-6-10z" fill="#09163d"/>
+    <path d="M49 69q3-3 6 0-3 4-6 0" fill="#ff8a4c"/>
+  </g></g></svg>
