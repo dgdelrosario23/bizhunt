@@ -71,7 +71,7 @@ test('the four intro stories show distinct original scenes with decorative artwo
  onboarding.mountIntro(host,value=>{mode=value});
  for(const [i,scene] of assertScenes.entries()){
   assert.match(rendered[i],new RegExp('/onboarding/'+scene+'\\.webp'));
-  assert.match(rendered[i],/alt=""/);
+  assert.match(rendered[i],/width="627" height="627" alt=""/);
   assert.match(rendered[i],new RegExp('Step '+(i+1)+' of 4'));
   assert.match(rendered[i],/data-skip/);
   assert.match(rendered[i],/data-login/);
@@ -88,7 +88,12 @@ test('all scene sources are real, distinct WebP assets in the service-worker man
  for(const name of ['welcome','discover','rewards','community','nearby','explorer','email']){
   const relative='assets/onboarding/'+name+'.webp',data=readFileSync(join(root,relative));
   assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.ok(sw.includes('"/'+relative+'?v=3"'));
   assert.ok(sw.includes('"/'+relative+'"'));
+  // Lossy WebP frame header stores physical dimensions, independent of HTML sizing.
+  assert.equal(data.toString('ascii',12,16),'VP8 ');
+  assert.equal(data.readUInt16LE(26)&0x3fff,627);
+  assert.equal(data.readUInt16LE(28)&0x3fff,627);
   hash.add(createHash('sha256').update(data).digest('hex'));
  }
  assert.equal(hash.size,7);

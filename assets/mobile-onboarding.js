@@ -45,10 +45,10 @@
  const brand='<span class="bh-onboarding-brand" aria-label="BizHunt">BizHunt<span aria-hidden="true">✦</span></span>';
  const flourish='<svg class="bh-onboarding-flourish" viewBox="0 0 170 22" aria-hidden="true" focusable="false"><path d="M5 18Q67 1 132 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M150 1Q151 8 159 11Q152 13 150 21Q148 14 140 11Q148 8 150 1Z" fill="currentColor"/></svg>';
  const scenes=new Set([...slides.map(slide=>slide.scene),"nearby","explorer","email"]);
- const scenePath=scene=>"../assets/onboarding/"+scene+".webp";
+ const scenePath=scene=>"../assets/onboarding/"+scene+".webp?v=3";
  function art(scene){
   if(!scenes.has(scene))return "";
-  return '<div class="bh-onboarding-art" aria-hidden="true"><img src="'+scenePath(scene)+'" width="319" height="'+(scene==="nearby"||scene==="explorer"||scene==="email"?306:318)+'" alt="" decoding="async"></div>';
+  return '<div class="bh-onboarding-art" aria-hidden="true"><img src="'+scenePath(scene)+'" width="627" height="627" alt="" decoding="async"></div>';
  }
  function verificationArt(){return art("email")}
  function mountIntro(host,onFinish){
