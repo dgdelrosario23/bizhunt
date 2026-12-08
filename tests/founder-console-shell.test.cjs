@@ -150,6 +150,6 @@ test('founder shell retains rendering surfaces, authorization and existing actio
   for(const id of ['founderSidebar','founderMobileNav','founderPageTitle','founderPageSubtitle','content','recordManagement','curatedEditor','moderation','claimQueue','missingPlaceModeration'])assert.ok(page.includes(`id="${id}"`)||page.includes(`el.id="${id}"`),id);
   for(const rpc of ['founder_dashboard','bizhunt_founder_overview_v2','bizhunt_founder_records','bizhunt_founder_logs','bizhunt_founder_curated_records','bizhunt_founder_missing_queue','bizhunt_moderation_queue','founder_community_claims','bizhunt_founder_challenge','bizhunt_founder_mutate','bizhunt_founder_curated_challenge','bizhunt_founder_curated_mutate','bizhunt_founder_business_save','bizhunt_founder_curated_menu_save','founder_review_community_claim'])assert.ok(page.includes(`db.rpc("${rpc}"`),rpc);
   assert.ok(page.includes('db.auth.getUser()'));assert.ok(page.includes('Sign in required'));
-  assert.ok(page.includes('href="../app/"'));assert.ok(page.includes('href="../vip/leads/"'));
+  assert.ok(page.includes('href="../app/?section=profile"'));assert.ok(page.includes('href="../vip/leads/"'));
   assert.ok(page.includes('aria-label="Founder sections"'));assert.ok(page.includes('aria-label="Founder mobile sections"'));
 });
