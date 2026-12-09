@@ -1,0 +1,12 @@
+.bh-share-dialog,.guest-dialog{box-sizing:border-box;width:min(420px,calc(100% - 32px));padding:24px;border:1px solid #d9deed;border-radius:20px;background:#fff;color:#202547;box-shadow:0 18px 56px #18132e38;font:inherit}
+.bh-share-dialog::backdrop,.guest-dialog::backdrop{background:#15112a88}
+.bh-share-dialog h2,.guest-dialog h2{margin:0 32px 14px 0;font-size:20px}
+.bh-share-dialog label{display:grid;gap:7px}
+.bh-share-dialog input{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #cbd1e5;border-radius:10px;color:inherit;font:inherit}
+.bh-share-close{float:right;min-width:36px;min-height:36px;border:0;border-radius:50%;background:#eff0f8;color:#202547;font:22px system-ui;cursor:pointer}
+.bh-share-actions,.guest-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bh-share-actions button{padding:10px 14px;border:0;border-radius:10px;background:#5630b9;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.bh-share-dialog [role=status]:empty{display:none}
+
+.bh-share-dialog [hidden]{display:none!important}
+.bh-share-toggle{margin:4px 0 0;padding:9px 12px;border:1px solid #dcd1f2;border-radius:10px;background:white;color:#492398;font:inherit;font-weight:650;cursor:pointer}
