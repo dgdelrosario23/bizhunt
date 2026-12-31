@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="strict-origin">
+ <meta name="robots" content="noindex,follow">
+ <title>Explore BizHunt</title>
+ <!-- SHARE_METADATA_START -->
+ <meta property="og:title" content="Explore BizHunt">
+ <meta property="og:description" content="Discover local businesses and deals on BizHunt.">
+ <meta property="og:image" content="https://bizhunt.app/social-preview-v2.jpg">
+ <!-- SHARE_METADATA_END -->
+ <link rel="stylesheet" href="../assets/profile-sharing.css">
+ <link rel="stylesheet" href="./guest.css">
+ <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+ <script defer src="../assets/referrals.js"></script>
+ <script defer src="../assets/profile-sharing.js"></script>
+ <script type="module" src="./guest.mjs"></script>
+</head>
+<body>
+ <header class="guest-header"><div>
+  <a class="guest-brand" href="?view=discover"><img src="../assets/hunti-compass.svg" width="31" height="31" alt="">BizHunt</a>
+  <button class="guest-button secondary" data-action="profile">Sign in</button>
+ </div></header>
+ <main>
+  <nav class="guest-nav" aria-label="Browse BizHunt"><a href="?view=discover">Discover</a><a href="?view=deals">Deals</a><button data-action="qr">My QR</button><button data-action="wallet">Wallet</button></nav>
+  <section id="guest-view" aria-live="polite"><p>Loading…</p></section>
+ </main>
+ <dialog class="guest-dialog" id="guest-gate" aria-labelledby="guest-gate-title">
+  <form method="dialog"><button class="bh-share-close" aria-label="Close">×</button></form>
+  <h2 id="guest-gate-title">Join BizHunt</h2>
+  <p id="guest-gate-description"></p>
+  <div class="guest-actions"><a class="guest-button primary" id="guest-signin">Sign in</a><a class="guest-button secondary" id="guest-signup">Create account</a></div>
+ </dialog>
+</body>
+</html>

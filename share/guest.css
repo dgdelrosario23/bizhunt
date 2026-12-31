@@ -1,0 +1,38 @@
+:root{font:16px system-ui,-apple-system,sans-serif;color:#231a40;background:#f6f4fb;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%;vertical-align:middle}
+.guest-header{background:#fff;border-bottom:1px solid #e5def3}
+.guest-header>div,main{width:min(100% - 32px,760px);margin:auto}
+.guest-header>div{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.guest-brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:800}
+a{color:#492398;text-decoration:none}
+a:hover{text-decoration:underline}
+.guest-nav{display:flex;gap:4px;flex-wrap:wrap;padding:14px 0}
+.guest-nav :is(a,button){padding:9px 12px;font:inherit;font-weight:650;color:#492398;background:transparent;border:0;border-radius:10px;cursor:pointer}
+.guest-nav [aria-current=page]{background:#eae0ff}
+.guest-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;min-height:42px;border:1px solid transparent;border-radius:11px;font:inherit;font-weight:650;cursor:pointer}
+.guest-button.primary{background:#5630b9;color:white}
+.guest-button.secondary{background:#fff;color:#492398;border-color:#dcd1f2}
+.guest-card{overflow:hidden;padding:18px;border:1px solid #e5def3;border-radius:18px;background:#fff;margin-bottom:12px}
+.guest-profile{padding:0}
+.guest-profile-body{padding:18px}
+.guest-cover{width:100%;max-height:290px;aspect-ratio:2/1;object-fit:cover}
+.guest-logo{width:58px;height:58px;object-fit:cover;border-radius:14px}
+.guest-identity{display:flex;align-items:center;gap:12px}
+.guest-identity h1,.guest-card h2,.guest-card p{margin:0 0 6px}
+.guest-card small,.guest-muted{color:#544a6e}
+.guest-content{padding-bottom:36px}
+.guest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.guest-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.guest-grid .guest-menu-image{aspect-ratio:auto;max-height:220px;object-fit:contain}
+.guest-review+ .guest-review,.guest-offer+ .guest-offer{margin-top:14px;padding-top:14px;border-top:1px solid #e5def3}
+.guest-search{display:flex;gap:8px;margin:0 0 14px}
+.guest-search input{min-width:0;flex:1;border:1px solid #dcd1f2;border-radius:10px;padding:10px;font:inherit}
+.guest-help{padding:12px 0}
+
+.guest-initials{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:17px;background:#eee6ff;color:#492398;font-weight:800;font-size:22px}
+.guest-hours{max-width:290px;margin:8px 0 14px}
+.guest-hours div{display:flex;justify-content:space-between;gap:10px}
+.guest-hours dt{text-transform:capitalize}
+.guest-hours dd{margin:0}
